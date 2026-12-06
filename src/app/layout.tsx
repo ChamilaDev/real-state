@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Figtree, Poppins } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/layout/MotionProvider";
+import { Nav } from "@/components/layout/Nav";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { site } from "@/content/site-content";
 import "./globals.css";
@@ -33,7 +35,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-AU" className={`${poppins.variable} ${figtree.variable}`}>
       <body className="bg-white text-ink">
         <MotionProvider>
-          <SmoothScroll>{children}</SmoothScroll>
+          <SmoothScroll>
+            <a
+              href="#content"
+              className="fixed top-3 left-3 z-[70] -translate-y-24 rounded-full bg-forest px-5 py-3 font-display text-[14px] font-medium text-white focus-visible:translate-y-0"
+            >
+              Skip to content
+            </a>
+            <Nav />
+            {children}
+            <Footer />
+          </SmoothScroll>
         </MotionProvider>
       </body>
     </html>

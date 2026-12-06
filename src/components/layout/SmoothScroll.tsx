@@ -3,18 +3,22 @@
 import Lenis from "lenis";
 import { useEffect } from "react";
 
+let instance: Lenis | null = null;
+
+/** The running Lenis instance, or null (reduced motion, or not mounted yet). */
+export const getLenis = () => instance;
+
 /** Lenis smooth scrolling for the whole site. Stays off under prefers-reduced-motion. */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let lenis: Lenis | null = null;
     let frame = 0;
 
     const start = () => {
-      if (lenis || query.matches) return;
-      lenis = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4) });
+      if (instance || query.matches) return;
+      instance = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4) });
       const raf = (time: number) => {
-        lenis?.raf(time);
+        instance?.raf(time);
         frame = requestAnimationFrame(raf);
       };
       frame = requestAnimationFrame(raf);
@@ -22,8 +26,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
     const stop = () => {
       cancelAnimationFrame(frame);
-      lenis?.destroy();
-      lenis = null;
+      instance?.destroy();
+      instance = null;
     };
 
     const onChange = () => (query.matches ? stop() : start());
