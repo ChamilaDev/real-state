@@ -82,6 +82,16 @@ export const listings: Listing[] = [
 export const featuredSlugs = ["14-wattle-crescent-mosman", "3-bay-road-brighton", "2-15-the-esplanade-manly"];
 export const listingTotals = { buy: 214, rent: 96 }; // agency-wide counts shown in copy; the sample list above is what filters run on
 
+// Listings page copy (/buy, /rent).
+export const listingsPage = {
+  buy: { title: "Homes for sale", sub: "Houses, terraces and apartments across Sydney and Melbourne, updated every morning." },
+  rent: { title: "Homes for rent", sub: "Rental homes with inspections this week. Apply once for every home we lease." },
+  searchPlaceholder: "Search by suburb, postcode or school zone",
+  well: { title: "Not finding it?", text: "40% of our sales happen before a listing goes online. Tell us what you want and we’ll call first.", link: "Join the buyer list", href: "/contact?type=Buying" },
+  empty: { title: "No homes match all of those filters", text: "Try removing a feature or widening the price. Or join the buyer list and we’ll call you when one comes up." },
+  pages: 18, // agency-wide result pages shown in the (visual-only) pagination
+};
+
 // Full detail for the designed property page. Other listings reuse the template with their own fields and generic copy.
 export const propertyDetail = {
   slug: "14-wattle-crescent-mosman",

@@ -4,16 +4,16 @@ import { X } from "lucide-react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useRef } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site-content";
+import { useDialog, useMinWidth, useMounted } from "@/lib/use-dialog";
 import { easeOutExpo } from "@/lib/motion";
 import { useSafeVariants } from "@/lib/use-safe-variants";
 import { cn, isActive, telHref } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { SavedHomesButton } from "./SavedHomesButton";
-import { getLenis } from "./SmoothScroll";
 
 type MobileMenuProps = {
   open: boolean;
@@ -33,9 +33,6 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: easeOutExpo } },
 };
 
-const noop = () => () => {};
-const useMounted = () => useSyncExternalStore(noop, () => true, () => false);
-
 /** Full-screen forest menu below 1024px. Locks scroll, traps focus, closes on Escape and route change. */
 export function MobileMenu({ open, onClose, onDismiss }: MobileMenuProps) {
   const mounted = useMounted();
@@ -44,47 +41,9 @@ export function MobileMenu({ open, onClose, onDismiss }: MobileMenuProps) {
   const overlayVariants = useSafeVariants(overlay);
   const itemVariants = useSafeVariants(item);
 
-  useEffect(() => {
-    if (!open) return;
-
-    const { body } = document;
-    const previousOverflow = body.style.overflow;
-    body.style.overflow = "hidden";
-    getLenis()?.stop();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab" || !panel.current) return;
-      const focusable = panel.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])');
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last?.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first?.focus();
-      }
-    };
-
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const onResize = () => desktop.matches && onDismiss();
-
-    document.addEventListener("keydown", onKey);
-    desktop.addEventListener("change", onResize);
-    panel.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
-
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      desktop.removeEventListener("change", onResize);
-      body.style.overflow = previousOverflow;
-      getLenis()?.start();
-    };
-  }, [open, onClose, onDismiss]);
+  // Focus return is handled by Nav (onClose), so a route change doesn't pull focus back to the button.
+  useDialog(open, panel, onClose, { restoreFocus: false });
+  useMinWidth(open, 1024, onDismiss);
 
   if (!mounted) return null;
 
