@@ -26,6 +26,7 @@
   --color-map-land: #e6ece5;
   --color-map-water: #cfe0dc;
   --color-map-park: #d5e3d2;
+  --color-danger: #c2412d;       /* form errors (lv.css --red), 4.9:1 on white */
 
   /* photo placeholder tones */
   --color-tone-sage: #c9d8cd;
@@ -48,6 +49,8 @@
   --shadow-lift: 0 24px 50px -24px rgb(13 43 34 / 0.28);
   --shadow-float: 0 30px 70px -30px rgb(13 43 34 / 0.35);
   --shadow-pin: 0 6px 16px -6px rgb(13 43 34 / 0.4);
+  --shadow-seg: 0 1px 3px rgb(13 43 34 / 0.12);
+  --shadow-halo: 0 0 0 4px var(--color-mint);
 
   --ease-out-expo: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-reveal: cubic-bezier(0.7, 0, 0.2, 1);
