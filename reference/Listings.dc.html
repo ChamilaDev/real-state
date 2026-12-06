@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Properties — buy &amp; rent — Laurel &amp; Vale</title>
+<link rel="stylesheet" href="./lv.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lv" style="min-height: 4460px">
+<dc-import name="Nav" active="buy" hint-size="100%,88px"></dc-import>
+<section class="sage" style="padding: 48px 0 40px">
+<div class="wrap">
+<p class="xs m3"><a href="Main.dc.html">Home</a> <span style="margin: 0 6px">/</span> <span class="m2">{{title}}</span></p>
+<div class="row sp wr" style="gap: 24px; margin-top: 18px; align-items: flex-end">
+<div style="max-width: 640px"><h1 class="d2 fade">{{title}}</h1><p class="lead" style="margin-top: 12px; font-size: 17px">{{sub}}</p></div>
+<div class="seg" role="tablist" aria-label="Buy or rent"><sc-for list="{{modeTabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" role="tab" onClick="{{t.pick}}" style="min-width: 96px">{{t.label}}</button></sc-for></div>
+</div>
+<div class="panel row wr" style="gap: 10px; margin-top: 28px; padding: 10px 10px 10px 22px; border-radius: 999px">
+<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span class="grow m2" style="min-width: 200px">Search by suburb, postcode or school zone</span>
+<span class="row" style="gap: 6px"><sc-for list="{{cities}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></span>
+<a class="btn btn-line sm" href="#"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>{{favLabel}}</a>
+<a class="btn btn-pri sm" href="#">Save this search</a>
+</div>
+</div>
+</section>
+
+<section style="padding: 40px 0 120px">
+<div class="wrap" style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start">
+<aside class="panel" style="padding: 26px 24px; display: flex; flex-direction: column; gap: 26px" aria-label="Filters">
+<div class="row sp"><p class="h4 row" style="gap: 10px; font-family: Poppins"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"/></svg>Filters</p><button class="link sm" onClick="{{clearAll}}" style="border: 0; background: none; cursor: pointer">Clear all</button></div>
+<div class="col" style="gap: 12px"><p class="flabel">Property type</p><div class="row wr" style="gap: 8px"><sc-for list="{{typeChips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></div>
+<div class="hr"></div>
+<div class="col" style="gap: 12px"><p class="flabel">{{priceTitle}}</p><div class="row wr" style="gap: 8px"><sc-for list="{{priceChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></div>
+<div class="hr"></div>
+<div class="col" style="gap: 12px"><p class="flabel">Bedrooms</p><div class="seg" style="display: flex"><sc-for list="{{bedOpts}}" as="o" hint-placeholder-count="6"><button class="{{o.cls}}" onClick="{{o.pick}}" style="flex: 1; padding: 0; height: 34px; font-size: 13px">{{o.label}}</button></sc-for></div></div>
+<div class="col" style="gap: 12px"><p class="flabel">Bathrooms</p><div class="seg" style="display: flex"><sc-for list="{{bathOpts}}" as="o" hint-placeholder-count="4"><button class="{{o.cls}}" onClick="{{o.pick}}" style="flex: 1; padding: 0; height: 34px; font-size: 13px">{{o.label}}</button></sc-for></div></div>
+<div class="col" style="gap: 12px"><p class="flabel">Car spaces</p><div class="seg" style="display: flex"><sc-for list="{{carOpts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}" style="flex: 1; padding: 0; height: 34px; font-size: 13px">{{o.label}}</button></sc-for></div></div>
+<div class="hr"></div>
+<div class="col" style="gap: 14px"><p class="flabel">Features</p><sc-for list="{{featOpts}}" as="f" hint-placeholder-count="5"><button class="{{f.cls}}" role="checkbox" aria-checked="{{f.pressed}}" onClick="{{f.pick}}" style="border: 0; background: none; padding: 0; text-align: left; color: var(--ink)"><span class="box"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>{{f.label}}</button></sc-for></div>
+<div class="well" style="padding: 16px; border-radius: 16px; background: var(--sage)"><p class="sm md">Not finding it?</p><p class="xs m2" style="margin-top: 4px">40% of our sales happen before a listing goes online. Tell us what you want and we’ll call first.</p><a class="link sm" href="Contact.dc.html" style="margin-top: 10px">Join the buyer list <svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</aside>
+
+<div class="col" style="gap: 24px; min-width: 0">
+<div class="row sp wr" style="gap: 16px">
+<p class="h4" style="font-family: Poppins"><span class="num" style="color: var(--green)">{{count}}</span> {{countLabel}} found</p>
+<div class="row" style="gap: 10px"><div class="seg"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div></div>
+</div>
+<div class="row wr" style="gap: 8px"><span class="xs m3 b" style="letter-spacing: .1em; text-transform: uppercase; margin-right: 4px">Sort</span><sc-for list="{{sorts}}" as="s" hint-placeholder-count="4"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for></div>
+<sc-if value="{{hasActive}}" hint-placeholder-val="{{ false }}"><div class="row wr" style="gap: 8px; padding: 14px 0 0; border-top: 1px solid var(--line)"><sc-for list="{{active}}" as="a" hint-placeholder-count="2"><button class="tag m" onClick="{{a.clear}}" style="border: 0; cursor: pointer; height: 32px; padding: 0 10px 0 14px">{{a.label}} <svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></sc-for><button class="link sm" onClick="{{clearAll}}" style="border: 0; background: none; cursor: pointer; margin-left: 6px">Clear all</button></div></sc-if>
+
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<div class="panel col" style="align-items: center; text-align: center; padding: 72px 32px; gap: 14px"><span class="av" style="width: 64px; height: 64px; border-radius: 20px"><svg class="i s28" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg></span><h3 class="h4">No homes match all of those filters</h3><p class="m2" style="max-width: 420px">Try removing a feature or widening the price. Or join the buyer list and we’ll call you when one comes up.</p><div class="row" style="gap: 10px; margin-top: 8px"><button class="btn btn-pri sm" onClick="{{clearAll}}">Clear filters</button><a class="btn btn-line sm" href="Contact.dc.html">Join the buyer list</a></div></div>
+</sc-if>
+
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px" class="g-m1">
+<sc-for list="{{results}}" as="p" hint-placeholder-count="4">
+<article class="card pcard hov up" style="{{p.delay}}">
+<a href="Property.dc.html" style="display: block; position: relative">
+<div class="ph" style="--c: {{p.tone}}"><div class="zoom"></div><span class="cap">Photo · {{p.photo}}</span></div>
+<div class="row" style="position: absolute; top: 14px; left: 14px; gap: 6px"><span class="tag g">{{p.modeLabel}}</span><span class="tag">{{p.badge}}</span></div>
+</a>
+<button class="{{p.favCls}}" aria-label="Save home" aria-pressed="{{p.favPressed}}" onClick="{{p.toggle}}"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+<div style="padding: 20px 22px 22px">
+<div class="row sp"><p class="num" style="font-size: 23px; color: var(--forest)">{{p.priceLabel}}</p><span class="xs m3">{{p.type}}</span></div>
+<a href="Property.dc.html"><p class="md" style="margin-top: 4px; font-size: 16.5px">{{p.address}}</p><p class="sm m2">{{p.suburb}}</p></a>
+<div class="hr" style="margin: 16px 0 14px"></div>
+<div class="facts"><span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V8M2 13h20v5M22 18v-3a3 3 0 0 0-3-3H10v1M6.5 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>{{p.beds}}</span><span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V5a2 2 0 0 1 3.5-1.3M6 20l-1 2M18 20l1 2"/></svg>{{p.baths}}</span><span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17v2M19 17v2M3 13l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 7l2 6v4H3zM7 14h.01M17 14h.01"/></svg>{{p.cars}}</span><span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>{{p.area}}</span></div>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+<div class="map" style="height: 760px; border-radius: 26px; border: 1px solid var(--line)">
+<svg width="100%" height="100%" viewBox="0 0 900 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0">
+<path d="M560 0 C600 120 690 150 760 230 C820 300 900 300 900 300 L900 0 Z" fill="#cfe0dc"/>
+<path d="M900 420 C820 430 780 480 760 560 C740 640 800 700 900 720 Z" fill="#cfe0dc"/>
+<path d="M0 640 C140 600 260 660 360 760 L0 760 Z" fill="#cfe0dc"/>
+<path d="M120 120 h150 v110 h-150z M420 330 h120 v90 h-120z M620 520 h90 v80 h-90z" fill="#d5e3d2"/>
+<g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 300 C220 280 420 320 900 360"/><path d="M380 0 C400 220 360 480 420 760"/><path d="M0 520 C300 480 520 520 760 470"/></g>
+<g stroke="#fff" stroke-width="4" fill="none" opacity=".9"><path d="M120 0 L180 760"/><path d="M0 160 L900 120"/><path d="M640 0 L560 760"/><path d="M0 420 L900 620"/><path d="M250 760 L520 0"/></g>
+</svg>
+<div class="panel row" style="position: absolute; top: 18px; left: 18px; gap: 10px; padding: 8px 14px; border-radius: 999px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4zM8 2v16M16 6v16"/></svg><span class="sm md">{{mapLabel}}</span><span class="xs m3">· {{count}} pins</span></div>
+<div class="col" style="position: absolute; top: 18px; right: 18px; gap: 6px"><button class="icb" aria-label="Zoom in"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="icb" aria-label="Zoom out"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+<sc-for list="{{results}}" as="p" hint-placeholder-count="4"><button class="{{p.pinCls}}" style="{{p.pinStyle}}; border: 0" onClick="{{p.pick}}">{{p.pinLabel}}</button></sc-for>
+<sc-if value="{{hasSelected}}" hint-placeholder-val="{{ true }}">
+<a class="panel shadow row up" href="Property.dc.html" style="position: absolute; left: 18px; bottom: 18px; width: 440px; padding: 12px; gap: 16px; border-radius: 22px">
+<div class="ph" style="--c: {{selected.tone}}; width: 140px; height: 110px; border-radius: 14px; flex: none"><div class="zoom"></div></div>
+<div class="grow"><span class="tag m">{{selected.badge}}</span><p class="num" style="font-size: 21px; color: var(--forest); margin-top: 8px">{{selected.priceLabel}}</p><p class="sm md">{{selected.address}}</p><p class="xs m2">{{selected.suburb}} · {{selected.beds}} bed · {{selected.baths}} bath</p></div>
+</a>
+</sc-if>
+</div>
+</sc-if>
+<div class="row" style="justify-content: center; gap: 8px; margin-top: 16px"><button class="icb" aria-label="Previous page"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icb" style="background: var(--forest); color: #fff; border-color: var(--forest)">1</button><button class="icb">2</button><button class="icb">3</button><span class="m3" style="padding: 0 6px">…</span><button class="icb">18</button><button class="icb" aria-label="Next page"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const mode = st.mode || 'buy';
+    const city = st.city || 'All';
+    const types = st.types || [];
+    const price = st.price || 'Any';
+    const beds = st.beds ?? 0;
+    const baths = st.baths ?? 0;
+    const cars = st.cars ?? 0;
+    const feats = st.feats || [];
+    const sort = st.sort || 'Featured';
+    const view = st.view || 'grid';
+    const favs = st.favs || {};
+    const sel = st.sel || null;
+    const set = (o) => this.setState(o);
+
+    const H = [
+      { id: 'mosman', address: '14 Wattle Crescent', suburb: 'Mosman NSW 2088', city: 'Sydney', mode: 'buy', type: 'House', price: 4850000, beds: 5, baths: 3, cars: 2, area: '812 m²', feats: ['Pool', 'Garden', 'Water views', 'Study'], tone: 'var(--t-sage)', photo: 'Garden facade', badge: 'New', days: 2, x: 63, y: 26, rank: 1 },
+      { id: 'bondi', address: '7/22 Ocean Street', suburb: 'Bondi NSW 2026', city: 'Sydney', mode: 'buy', type: 'Apartment', price: 1690000, beds: 2, baths: 2, cars: 1, area: '104 m²', feats: ['Water views', 'Balcony'], tone: 'var(--t-mist)', photo: 'Ocean balcony', badge: 'Open Sat 10:15', days: 6, x: 80, y: 52, rank: 4 },
+      { id: 'brighton', address: '3 Bay Road', suburb: 'Brighton VIC 3186', city: 'Melbourne', mode: 'buy', type: 'House', price: 5900000, beds: 5, baths: 4, cars: 3, area: '1,020 m²', feats: ['Pool', 'Garden', 'Water views'], tone: 'var(--t-sand)', photo: 'Pool terrace', badge: 'Auction Sat 13 Dec', days: 9, x: 34, y: 82, rank: 2 },
+      { id: 'carlton', address: '38 Rathdowne Street', suburb: 'Carlton VIC 3053', city: 'Melbourne', mode: 'buy', type: 'Terrace', price: 2150000, beds: 3, baths: 2, cars: 1, area: '210 m²', feats: ['Garden', 'Study'], tone: 'var(--t-clay)', photo: 'Victorian facade', badge: 'Price guide', days: 12, x: 28, y: 44, rank: 6 },
+      { id: 'wahroonga', address: '9 Lantana Avenue', suburb: 'Wahroonga NSW 2076', city: 'Sydney', mode: 'buy', type: 'House', price: 3375000, beds: 4, baths: 3, cars: 2, area: '1,140 m²', feats: ['Pool', 'Garden', 'Study'], tone: 'var(--t-olive)', photo: 'Rear garden', badge: 'New', days: 3, x: 52, y: 12, rank: 3 },
+      { id: 'paddington', address: '21 Gipps Street', suburb: 'Paddington NSW 2021', city: 'Sydney', mode: 'buy', type: 'Terrace', price: 2780000, beds: 3, baths: 2, cars: 0, area: '180 m²', feats: ['Garden'], tone: 'var(--t-stone)', photo: 'Courtyard', badge: 'Off-market preview', days: 1, x: 72, y: 62, rank: 5 },
+      { id: 'hawthorn', address: '66 Elgin Street', suburb: 'Hawthorn VIC 3122', city: 'Melbourne', mode: 'buy', type: 'Townhouse', price: 1940000, beds: 3, baths: 2, cars: 2, area: '240 m²', feats: ['Garden', 'Study'], tone: 'var(--t-mist)', photo: 'Kitchen and dining', badge: 'Open Sat 11:00', days: 15, x: 44, y: 36, rank: 8 },
+      { id: 'toorak', address: '11 Kooyong Road', suburb: 'Toorak VIC 3142', city: 'Melbourne', mode: 'buy', type: 'House', price: 4200000, beds: 4, baths: 3, cars: 2, area: '760 m²', feats: ['Pool', 'Garden'], tone: 'var(--t-dusk)', photo: 'Front gates', badge: 'Expressions of interest', days: 20, x: 40, y: 58, rank: 7 },
+      { id: 'stkilda', address: '45 Fitzroy Street', suburb: 'St Kilda VIC 3182', city: 'Melbourne', mode: 'buy', type: 'Apartment', price: 865000, beds: 2, baths: 1, cars: 1, area: '82 m²', feats: ['Balcony'], tone: 'var(--t-sand)', photo: 'Light-filled living', badge: 'Price guide', days: 26, x: 24, y: 70, rank: 9 },
+      { id: 'manly', address: '2/15 The Esplanade', suburb: 'Manly NSW 2095', city: 'Sydney', mode: 'rent', type: 'Apartment', price: 1400, beds: 3, baths: 2, cars: 1, area: '168 m²', feats: ['Water views', 'Balcony'], tone: 'var(--t-mist)', photo: 'Living room to the beach', badge: 'Available now', days: 2, x: 74, y: 18, rank: 1 },
+      { id: 'kew', address: '18 Ridge Road', suburb: 'Kew VIC 3101', city: 'Melbourne', mode: 'rent', type: 'House', price: 2100, beds: 4, baths: 3, cars: 2, area: '690 m²', feats: ['Pool', 'Garden', 'Study'], tone: 'var(--t-olive)', photo: 'Garden pavilion', badge: 'Inspect Sat 12:30', days: 5, x: 46, y: 30, rank: 2 },
+      { id: 'southbank', address: '501/88 Southbank Boulevard', suburb: 'Southbank VIC 3006', city: 'Melbourne', mode: 'rent', type: 'Apartment', price: 1150, beds: 2, baths: 2, cars: 1, area: '96 m²', feats: ['Balcony', 'Water views'], tone: 'var(--t-stone)', photo: 'City view living', badge: 'Furnished option', days: 8, x: 36, y: 50, rank: 3 },
+      { id: 'neutralbay', address: '6/30 Ben Boyd Road', suburb: 'Neutral Bay NSW 2089', city: 'Sydney', mode: 'rent', type: 'Townhouse', price: 1250, beds: 3, baths: 2, cars: 1, area: '150 m²', feats: ['Garden'], tone: 'var(--t-sand)', photo: 'Private courtyard', badge: 'Pets considered', days: 4, x: 62, y: 40, rank: 4 },
+      { id: 'surryhills', address: '12/4 Crown Street', suburb: 'Surry Hills NSW 2010', city: 'Sydney', mode: 'rent', type: 'Apartment', price: 850, beds: 1, baths: 1, cars: 0, area: '58 m²', feats: ['Balcony'], tone: 'var(--t-dusk)', photo: 'Loft bedroom', badge: 'Available 20 Dec', days: 11, x: 70, y: 66, rank: 5 }
+    ];
+    const priceOpts = mode === 'buy'
+      ? [['Any', 0, 1e12], ['Under $1.5M', 0, 1500000], ['$1.5M – $3M', 1500000, 3000000], ['$3M – $5M', 3000000, 5000000], ['$5M+', 5000000, 1e12]]
+      : [['Any', 0, 1e12], ['Under $900', 0, 900], ['$900 – $1,500', 900, 1500], ['$1,500+', 1500, 1e12]];
+    const pr = priceOpts.find((p) => p[0] === price) || priceOpts[0];
+    const fmt = (h) => h.mode === 'buy' ? '$' + h.price.toLocaleString('en-AU') : '$' + h.price.toLocaleString('en-AU') + ' / week';
+
+    let list = H.filter((h) => h.mode === mode && (city === 'All' || h.city === city) && (types.length === 0 || types.includes(h.type))
+      && h.price >= pr[1] && h.price < pr[2] && h.beds >= beds && h.baths >= baths && h.cars >= cars && feats.every((f) => h.feats.includes(f)));
+    const sorters = { 'Featured': (a, b) => a.rank - b.rank, 'Price: low to high': (a, b) => a.price - b.price, 'Price: high to low': (a, b) => b.price - a.price, 'Newest': (a, b) => a.days - b.days };
+    list = list.slice().sort(sorters[sort]);
+    const selId = list.find((h) => h.id === sel) ? sel : (list[0] && list[0].id);
+
+    const toggleIn = (arr, v) => arr.includes(v) ? arr.filter((x) => x !== v) : arr.concat([v]);
+    const results = list.map((h, i) => ({
+      ...h, priceLabel: fmt(h), modeLabel: h.mode === 'buy' ? 'For sale' : 'For rent', delay: 'animation-delay: ' + (i * 0.06).toFixed(2) + 's',
+      favCls: favs[h.id] ? 'fav on' : 'fav', favPressed: favs[h.id] ? 'true' : 'false',
+      toggle: () => set({ favs: { ...favs, [h.id]: !favs[h.id] } }),
+      pinCls: h.id === selId ? 'pin on' : 'pin', pinStyle: 'left: ' + h.x + '%; top: ' + h.y + '%',
+      pinLabel: h.mode === 'buy' ? (h.price >= 1e6 ? '$' + (h.price / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : '$' + Math.round(h.price / 1000) + 'K') : '$' + h.price.toLocaleString('en-AU') + '/wk',
+      pick: () => set({ sel: h.id })
+    }));
+    const selected = results.find((h) => h.id === selId) || null;
+
+    const chips = (labels, cur, fn) => labels.map((l) => ({ label: l, cls: (Array.isArray(cur) ? cur.includes(l) : cur === l) ? 'chip sm on' : 'chip sm', pressed: (Array.isArray(cur) ? cur.includes(l) : cur === l) ? 'true' : 'false', pick: () => fn(l) }));
+    const nums = (opts, cur, key) => opts.map((n) => ({ label: n === 0 ? 'Any' : n + '+', cls: n === cur ? 'on' : '', pick: () => set({ [key]: n }) }));
+
+    const active = [];
+    if (city !== 'All') active.push({ label: city, clear: () => set({ city: 'All' }) });
+    types.forEach((t) => active.push({ label: t, clear: () => set({ types: types.filter((x) => x !== t) }) }));
+    if (price !== 'Any') active.push({ label: price + (mode === 'rent' ? ' / wk' : ''), clear: () => set({ price: 'Any' }) });
+    if (beds) active.push({ label: beds + '+ bed', clear: () => set({ beds: 0 }) });
+    if (baths) active.push({ label: baths + '+ bath', clear: () => set({ baths: 0 }) });
+    if (cars) active.push({ label: cars + '+ car', clear: () => set({ cars: 0 }) });
+    feats.forEach((f) => active.push({ label: f, clear: () => set({ feats: feats.filter((x) => x !== f) }) }));
+    const clearAll = () => set({ city: 'All', types: [], price: 'Any', beds: 0, baths: 0, cars: 0, feats: [] });
+    const favCount = Object.values(favs).filter(Boolean).length;
+
+    return {
+      modeTabs: [['buy', 'Buy'], ['rent', 'Rent']].map(([k, l]) => ({ label: l, cls: k === mode ? 'on' : '', pick: () => set({ mode: k, price: 'Any' }) })),
+      title: mode === 'buy' ? 'Homes for sale' : 'Homes for rent',
+      sub: mode === 'buy' ? 'Houses, terraces and apartments across Sydney and Melbourne, updated every morning.' : 'Rental homes with inspections this week. Apply once for every home we lease.',
+      cities: chips(['All', 'Sydney', 'Melbourne'], city, (l) => set({ city: l })),
+      typeChips: chips(['House', 'Apartment', 'Townhouse', 'Terrace'], types, (l) => set({ types: toggleIn(types, l) })),
+      priceChips: chips(priceOpts.map((p) => p[0]), price, (l) => set({ price: l })),
+      priceTitle: mode === 'buy' ? 'Price' : 'Weekly rent',
+      bedOpts: nums([0, 1, 2, 3, 4, 5], beds, 'beds'), bathOpts: nums([0, 1, 2, 3], baths, 'baths'), carOpts: nums([0, 1, 2], cars, 'cars'),
+      featOpts: ['Pool', 'Garden', 'Water views', 'Balcony', 'Study'].map((f) => ({ label: f, cls: feats.includes(f) ? 'cbx on' : 'cbx', pressed: feats.includes(f) ? 'true' : 'false', pick: () => set({ feats: toggleIn(feats, f) }) })),
+      sorts: ['Featured', 'Newest', 'Price: low to high', 'Price: high to low'].map((s) => ({ label: s, cls: s === sort ? 'chip sm on' : 'chip sm', pick: () => set({ sort: s }) })),
+      views: [['grid', 'Grid'], ['map', 'Map']].map(([k, l]) => ({ label: l, cls: k === view ? 'on' : '', pick: () => set({ view: k }) })),
+      isGrid: view === 'grid', isMap: view === 'map',
+      results, count: list.length, countLabel: list.length === 1 ? 'home' : 'homes', hasResults: list.length > 0, noResults: list.length === 0,
+      active, hasActive: active.length > 0, clearAll, selected, hasSelected: !!selected,
+      favCount, favLabel: favCount ? 'Saved (' + favCount + ')' : 'Saved homes',
+      mapLabel: city === 'All' ? 'Sydney & Melbourne' : city
+    };
+  }
+}
+
+</script>
+</body>
+</html>

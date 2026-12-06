@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal — Laurel &amp; Vale</title>
+<link rel="stylesheet" href="./lv.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lv" style="min-height: 3720px">
+<dc-import name="Nav" active="journal" hint-size="100%,88px"></dc-import>
+<section style="padding: 72px 0 56px">
+<div class="wrap row sp wr" style="gap: 24px; align-items: flex-end">
+<div><p class="eyebrow fade">Journal</p><h1 class="d1" style="margin-top: 22px"><span class="mask"><span class="rise d1s">Market</span></span> <span class="mask"><span class="rise d2s" style="color: var(--leaf)">notes.</span></span></h1></div>
+<p class="lead up d4s" style="max-width: 460px">What we’re seeing at auctions and inspections across Sydney and Melbourne, written by the agents running them.</p>
+</div>
+</section>
+<section style="padding: 0 0 90px">
+<div class="wrap">
+<a class="hov" href="Journal.dc.html" style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center">
+<div style="position: relative; height: 520px; border-radius: 30px; overflow: hidden" class="reveal"><div class="ph" style="--c: var(--t-olive); position:absolute; inset:0"><div class="zoom"></div><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Photo · Saturday auction, Mosman</span></div></div>
+<div class="up d4s">
+<div class="row" style="gap: 10px"><span class="tag g">Market report</span><span class="xs m3">12 min read · 4 Dec 2026</span></div>
+<h2 class="d2" style="margin-top: 20px">Spring 2026: what sold, what didn’t, and why the North Shore held up</h2>
+<p class="lead" style="margin-top: 18px; font-size: 17px">Clearance rates, price movements and buyer behaviour from 318 of our own campaigns this spring, suburb by suburb.</p>
+<div class="row" style="gap: 12px; margin-top: 28px"><span class="av">OC</span><div><p class="md">Olivia Chen</p><p class="xs m3">Principal, Lower North Shore</p></div></div>
+<span class="link" style="margin-top: 28px">Read the report <svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</div>
+</a>
+</div>
+</section>
+<section class="sage" style="padding: 90px 0 110px">
+<div class="wrap">
+<div class="row sp wr" style="gap: 16px"><h2 class="d3">Latest articles</h2><div class="row wr" style="gap: 8px"><sc-for list="{{chips}}" as="c" hint-placeholder-count="6"><button class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; margin-top: 40px" class="g-m1">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="6">
+<a class="hov col up" href="Journal.dc.html" style="gap: 16px; {{p.delay}}">
+<div style="position: relative; aspect-ratio: 4/3; border-radius: 22px; overflow: hidden"><div class="ph" style="--c: {{p.tone}}; position: absolute; inset: 0"><div class="zoom"></div></div><span class="tag" style="position: absolute; top: 14px; left: 14px">{{p.cat}}</span></div>
+<p class="xs m3">{{p.date}} · {{p.mins}} min read</p>
+<h3 class="h4">{{p.title}}</h3>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="padding: 110px 0 120px">
+<div class="wrap" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+<div class="dark" style="border-radius: 30px; padding: 52px 48px; display: flex; flex-direction: column; gap: 18px">
+<span class="av" style="width: 56px; height: 56px; border-radius: 18px; background: rgba(255,255,255,.08); color: #9fd3b6"><svg class="i s26" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"/></svg></span>
+<h3 class="d3" style="color: #fff; margin-top: 8px">Suburb reports, free</h3>
+<p class="m2">Median prices, days on market and recent sales for 40 suburbs, updated monthly from our own data.</p>
+<a class="btn btn-white" href="Contact.dc.html" style="align-self: flex-start; margin-top: 10px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"/></svg>Download a report</a>
+</div>
+<div style="border-radius: 30px; padding: 52px 48px; background: var(--sage); display: flex; flex-direction: column; gap: 18px">
+<span class="av" style="width: 56px; height: 56px; border-radius: 18px; background: #fff"><svg class="i s26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"/></svg></span>
+<h3 class="d3" style="margin-top: 8px">The Thursday letter</h3>
+<sc-if value="{{notSub}}" hint-placeholder-val="{{ true }}"><p class="m2">New listings and one useful article, every Thursday morning. Join 18,000 readers.</p>
+<div class="row" style="gap: 8px; margin-top: 10px"><label class="grow"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</span><input class="inp" type="email" placeholder="you@email.com" style="border-radius: 999px"></label><button class="btn btn-pri" onClick="{{subscribe}}">Subscribe</button></div></sc-if>
+<sc-if value="{{sub}}" hint-placeholder-val="{{ false }}"><p class="md up row" style="gap: 10px; color: var(--green)"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>You’re in. The first letter arrives this Thursday.</p></sc-if>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const f = st.f || 'All';
+    const sub = !!st.sub;
+    const posts = [
+      { cat: 'Selling', title: 'Auction or private treaty? How we decide with every vendor', mins: 8, date: '2 Dec 2026', tone: 'var(--t-clay)' },
+      { cat: 'Buying', title: 'Buying off the plan in 2026: seven questions to ask before you sign', mins: 5, date: '27 Nov 2026', tone: 'var(--t-mist)' },
+      { cat: 'Suburbs', title: 'Why young families are choosing Wahroonga over the inner west', mins: 6, date: '20 Nov 2026', tone: 'var(--t-olive)' },
+      { cat: 'Renting', title: 'How to stand out on a rental application (from the people reading them)', mins: 4, date: '14 Nov 2026', tone: 'var(--t-sand)' },
+      { cat: 'Market', title: 'Melbourne’s quiet recovery: Bayside and the inner east lead the way', mins: 7, date: '6 Nov 2026', tone: 'var(--t-stone)' },
+      { cat: 'Selling', title: 'The $8,000 pre-sale fix list that added $140,000 in Paddington', mins: 5, date: '30 Oct 2026', tone: 'var(--t-sage)' }
+    ];
+    const list = posts.filter((p) => f === 'All' || p.cat === f);
+    return {
+      chips: ['All', 'Market', 'Buying', 'Selling', 'Renting', 'Suburbs'].map((l) => ({ label: l, cls: l === f ? 'chip sm on' : 'chip sm', pressed: l === f ? 'true' : 'false', pick: () => this.setState({ f: l }) })),
+      posts: list.map((p, i) => ({ ...p, delay: 'animation-delay: ' + (i * 0.07).toFixed(2) + 's' })),
+      sub, notSub: !sub, subscribe: () => this.setState({ sub: true })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

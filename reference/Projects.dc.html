@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New projects — Laurel &amp; Vale</title>
+<link rel="stylesheet" href="./lv.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lv" style="min-height: 4350px">
+<dc-import name="Nav" active="projects" hint-size="100%,88px"></dc-import>
+<section style="padding: 72px 0 56px">
+<div class="wrap" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 72px; align-items: end">
+<div><p class="eyebrow fade">New projects</p><h1 class="d1" style="margin-top: 22px"><span class="mask"><span class="rise d1s">Buy</span></span> <span class="mask"><span class="rise d2s">before</span></span> <span class="mask"><span class="rise d3s">it’s</span></span> <span class="mask"><span class="rise d4s" style="color: var(--leaf)">built.</span></span></h1></div>
+<div class="up d5s"><p class="lead">We represent seven boutique developments across Sydney and Melbourne. Every one has been visited by our projects team before we agree to sell it.</p><div class="row" style="gap: 28px; margin-top: 28px"><div><p class="num" style="font-size: 34px; color: var(--forest)">7</p><p class="xs m3">projects selling</p></div><div><p class="num" style="font-size: 34px; color: var(--forest)">612</p><p class="xs m3">residences sold off the plan</p></div><div><p class="num" style="font-size: 34px; color: var(--forest)">0</p><p class="xs m3">projects we’ve sold that failed to complete</p></div></div></div>
+</div>
+</section>
+
+<section style="padding: 0 0 100px">
+<div class="wrap">
+<a class="hov dark" href="Contact.dc.html" style="display: grid; grid-template-columns: 1.3fr 1fr; border-radius: 32px; overflow: hidden; background: var(--forest); color: #fff">
+<div style="position: relative; min-height: 560px" class="reveal"><div class="ph dk" style="--c: var(--t-dusk); position:absolute; inset:0"><div class="zoom"></div><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Render · The Arbor courtyard</span></div><span class="tag g" style="position: absolute; top: 22px; left: 22px">Selling now · 70% sold</span></div>
+<div style="padding: 56px 52px; display: flex; flex-direction: column; gap: 24px">
+<p class="eyebrow" style="color: #9fd3b6">Crows Nest NSW · featured</p>
+<h2 class="d2" style="color: #fff">The Arbor</h2>
+<p class="m2" style="font-size: 17px">Sixty-four homes around a planted courtyard by Halden Architects. Five minutes to Crows Nest metro, with a rooftop garden, residents’ lounge and 1:1 EV parking.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12)">
+<div><p class="xs m3">1 bedroom</p><p class="num" style="font-size: 20px">from $865,000</p></div>
+<div><p class="xs m3">2 bedroom</p><p class="num" style="font-size: 20px">from $1,250,000</p></div>
+<div><p class="xs m3">3 bedroom</p><p class="num" style="font-size: 20px">from $2,180,000</p></div>
+<div><p class="xs m3">Sky homes</p><p class="num" style="font-size: 20px">from $3,900,000</p></div>
+</div>
+<div class="col" style="gap: 8px"><div class="row sp xs"><span class="m2">45 of 64 reserved</span><span style="color: #9fd3b6">Completion mid 2028</span></div><div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden"><div style="width: 70%; height: 100%; background: #9fd3b6"></div></div></div>
+<span class="grow"></span>
+<div class="row wr" style="gap: 12px"><span class="btn btn-white">Book a display suite visit<span class="arr"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="btn btn-ghost-w"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"/></svg>Brochure</span></div>
+</div>
+</a>
+</div>
+</section>
+
+<section class="sage" style="padding: 100px 0 110px">
+<div class="wrap">
+<div class="row sp wr" style="gap: 20px; align-items: flex-end"><div><p class="eyebrow">All developments</p><h2 class="d2" style="margin-top: 18px">Selling and coming soon</h2></div><div class="row wr" style="gap: 8px"><sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 44px" class="g-m1">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="6">
+<a class="card hov up" href="Contact.dc.html" style="{{p.delay}}">
+<div style="position: relative; aspect-ratio: 5/4"><div class="ph" style="--c: {{p.tone}}; position: absolute; inset: 0"><div class="zoom"></div><span class="cap">Render · {{p.name}}</span></div><span class="{{p.tagCls}}" style="position: absolute; top: 14px; left: 14px">{{p.status}}</span></div>
+<div style="padding: 22px 24px 24px">
+<p class="xs m3 b" style="letter-spacing: .1em; text-transform: uppercase">{{p.place}}</p>
+<h3 class="h4" style="margin-top: 6px; font-size: 22px">{{p.name}}</h3>
+<p class="sm m2" style="margin-top: 4px">{{p.kind}} · by {{p.arch}}</p>
+<div class="hr" style="margin: 18px 0 14px"></div>
+<div class="row sp"><p class="num md" style="color: var(--forest)">{{p.from}}</p><p class="xs m3">{{p.done}}</p></div>
+<div style="height: 5px; border-radius: 3px; background: var(--sage-2); overflow: hidden; margin-top: 14px"><div style="{{p.bar}}; height: 100%; background: var(--leaf)"></div></div>
+<p class="xs m2" style="margin-top: 8px">{{p.soldLabel}}</p>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 110px 0">
+<div class="wrap" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px">
+<div><p class="eyebrow">Off the plan, with us</p><h2 class="d2" style="margin-top: 18px">Four checks before we list a project.</h2><p class="lead" style="margin-top: 20px; font-size: 17px">Buying something that doesn’t exist yet takes trust. This is how we earn it.</p></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px" class="g-m1">
+<div class="panel" style="padding: 28px"><p class="num" style="font-size: 15px; color: var(--leaf)">01</p><h3 class="h4" style="margin-top: 14px">Builder track record</h3><p class="sm m2" style="margin-top: 8px">We only list builders with at least five completed projects and audited accounts.</p></div>
+<div class="panel" style="padding: 28px"><p class="num" style="font-size: 15px; color: var(--leaf)">02</p><h3 class="h4" style="margin-top: 14px">Finance in place</h3><p class="sm m2" style="margin-top: 8px">Construction funding confirmed in writing before a single reservation is taken.</p></div>
+<div class="panel" style="padding: 28px"><p class="num" style="font-size: 15px; color: var(--leaf)">03</p><h3 class="h4" style="margin-top: 14px">Independent valuation</h3><p class="sm m2" style="margin-top: 8px">Pricing is checked against comparable sales by a valuer we appoint, not the developer.</p></div>
+<div class="panel" style="padding: 28px"><p class="num" style="font-size: 15px; color: var(--leaf)">04</p><h3 class="h4" style="margin-top: 14px">Quarterly site updates</h3><p class="sm m2" style="margin-top: 8px">Photos, progress and timing from site every quarter until you collect your keys.</p></div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const f = st.f || 'All';
+    const P = [
+      { name: 'Elm & Field', place: 'Hawthorn VIC', city: 'Melbourne', status: 'Selling now', kind: '28 townhomes', from: 'From $1,940,000', done: 'Completes late 2027', sold: 54, tone: 'var(--t-olive)', arch: 'Wardle & Pike' },
+      { name: 'Saltbush', place: 'Cronulla NSW', city: 'Sydney', status: 'Selling now', kind: '42 apartments', from: 'From $1,100,000', done: 'Completes mid 2027', sold: 81, tone: 'var(--t-sand)', arch: 'Coast Studio' },
+      { name: 'Laneway House', place: 'Fitzroy VIC', city: 'Melbourne', status: 'Final release', kind: '18 lofts', from: 'From $985,000', done: 'Ready early 2027', sold: 89, tone: 'var(--t-clay)', arch: 'Rook Architects' },
+      { name: 'Parkline', place: 'Chatswood NSW', city: 'Sydney', status: 'Coming soon', kind: '96 apartments', from: 'Register for pricing', done: 'Launching Feb 2027', sold: 0, tone: 'var(--t-mist)', arch: 'Halden Architects' },
+      { name: 'The Orchard', place: 'Kew VIC', city: 'Melbourne', status: 'Coming soon', kind: '12 garden residences', from: 'Register for pricing', done: 'Launching Mar 2027', sold: 0, tone: 'var(--t-sage)', arch: 'Studio Foley' },
+      { name: 'Harbourside Row', place: 'Balmain NSW', city: 'Sydney', status: 'Selling now', kind: '9 terraces', from: 'From $3,250,000', done: 'Completes 2028', sold: 33, tone: 'var(--t-stone)', arch: 'Marlowe Gray' }
+    ];
+    const filters = ['All', 'Sydney', 'Melbourne', 'Selling now', 'Coming soon'];
+    const list = P.filter((p) => f === 'All' || p.city === f || p.status === f || (f === 'Selling now' && p.status === 'Final release'));
+    return {
+      chips: filters.map((l) => ({ label: l, cls: l === f ? 'chip on' : 'chip', pressed: l === f ? 'true' : 'false', pick: () => this.setState({ f: l }) })),
+      projects: list.map((p, i) => ({ ...p, bar: 'width: ' + p.sold + '%', soldLabel: p.sold ? p.sold + '% sold' : 'Register now', tagCls: p.status === 'Coming soon' ? 'tag br' : (p.status === 'Final release' ? 'tag' : 'tag g'), delay: 'animation-delay: ' + (i * 0.07).toFixed(2) + 's' })),
+      count: list.length
+    };
+  }
+}
+
+</script>
+</body>
+</html>
