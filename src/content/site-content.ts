@@ -32,6 +32,22 @@ export const homeStats = [
   { value: 101.8, suffix: "%", decimals: 1, label: "of vendor’s reserve, on average" },
 ];
 
+// ───────── Home ─────────
+export const home = {
+  hero: { eyebrow: "Sydney · Melbourne · since 1999", title: "Homes worth staying", accent: "for.", photo: "Mosman, harbour light at dusk" },
+  intro: {
+    eyebrow: "Laurel & Vale",
+    title: "We sell homes the way we’d want our own sold.",
+    tail: "Patiently, honestly, and for the right price.",
+    lead: "Twenty-six years on the North Shore, the Eastern Suburbs and Melbourne’s inner east. One agent from appraisal to keys, a marketing plan built for your street, and advice you can hold us to.",
+  },
+  featured: { eyebrow: "Just listed", title: "Featured homes" },
+  suburbs: { eyebrow: "Neighbourhoods", title: "Explore by suburb", note: "Median prices from our own sales over the last 12 months, not portal estimates." },
+  projects: { more: "More new projects" },
+  services: { eyebrow: "What we do", title: "Whatever you’re moving towards, one team handles it." },
+  journal: { eyebrow: "Journal", title: "Market notes" },
+};
+
 export const searchTabs = {
   Buy: { count: 214, note: "homes for sale this week", priceLabel: "Price", priceDefault: "$1M – $3M" },
   Rent: { count: 96, note: "homes for rent, inspections this Saturday", priceLabel: "Weekly rent", priceDefault: "$800 – $1,500" },
@@ -117,16 +133,21 @@ export const services = [
   { icon: "shield", title: "Manage", text: "Property management for 1,100 homes, with a dedicated manager and repairs approved inside 24 hours.", link: "Talk to leasing", href: "/contact?type=Property%20management" },
 ];
 
-export const testimonial = {
-  quote: "Aisha told us the honest number at the first meeting, then beat it by $310,000 on auction day. We never once felt rushed.",
-  name: "Claire & Dev Mehta", initials: "CM", meta: "Sold in Paddington · 4 weeks on market", photo: "Sold · 21 Gipps Street, Paddington", count: 6,
-}; // sample copy for the design — replace with a real, consented review
+// Sample copy for the design — replace with real, consented reviews.
+export const testimonials = [
+  { quote: "Aisha told us the honest number at the first meeting, then beat it by $310,000 on auction day. We never once felt rushed.", name: "Claire & Dev Mehta", initials: "CM", meta: "Sold in Paddington · 4 weeks on market", photo: "Sold · 21 Gipps Street, Paddington", tone: "stone" as Tone },
+  { quote: "We’d been burnt by an inflated appraisal before. Olivia’s range was lower, and it was right: sold in nineteen days, $40,000 above the top of it.", name: "Priya Natarajan", initials: "PN", meta: "Sold in Cremorne · 19 days on market", photo: "Sold · Cremorne Point apartment", tone: "sand" as Tone },
+  { quote: "Marcus sent a report every Monday without fail. When the first offer came in under reserve, he told us to wait, and he was right.", name: "Tom & Gabe Lindqvist", initials: "TL", meta: "Sold in Toorak · 5 weeks on market", photo: "Sold · Toorak garden house", tone: "olive" as Tone },
+];
 
 // ───────── Projects ─────────
 export type ProjectStatus = "Selling now" | "Final release" | "Coming soon";
 export const featuredProject = {
   name: "The Arbor", place: "Crows Nest NSW", architect: "Halden Architects", residences: 64, reserved: 45, completion: "mid 2028",
   blurb: "Sixty-four homes around a planted courtyard by Halden Architects. Five minutes to Crows Nest metro, with a rooftop garden, residents’ lounge and 1:1 EV parking.",
+  photo: "Render · The Arbor, north facade",
+  spotlight: "Sixty-four residences around a planted courtyard, five minutes’ walk from the new metro. Designed by Halden Architects, completing mid-2028.",
+  highlights: [["$1.25M", "from, 2 bedroom"], ["1–4 bed", "apartments & sky homes"], ["2028", "estimated completion"]],
   prices: [["1 bedroom", "from $865,000"], ["2 bedroom", "from $1,250,000"], ["3 bedroom", "from $2,180,000"], ["Sky homes", "from $3,900,000"]],
 };
 export const projects: { name: string; place: string; city: City; status: ProjectStatus; kind: string; from: string; done: string; sold: number; tone: Tone; architect: string }[] = [

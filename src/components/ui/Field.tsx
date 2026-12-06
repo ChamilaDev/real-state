@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleAlert } from "lucide-react";
+import { ChevronDown, CircleAlert } from "lucide-react";
 import { createContext, useContext, useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -97,4 +97,17 @@ export function Input({ className, icon, id, "aria-invalid": ariaInvalid, "aria-
 export function Textarea({ className, id, rows = 4, "aria-invalid": ariaInvalid, "aria-describedby": ariaDescribedBy, ...rest }: ComponentProps<"textarea">) {
   const { invalid, props } = useControlProps(id, ariaInvalid, ariaDescribedBy);
   return <textarea {...rest} {...props} rows={rows} className={controlClasses(invalid, cn("resize-y px-[18px] py-3.5", className))} />;
+}
+
+/** Native select styled as an Input, with a chevron. */
+export function Select({ className, id, children, "aria-invalid": ariaInvalid, "aria-describedby": ariaDescribedBy, ...rest }: ComponentProps<"select">) {
+  const { invalid, props } = useControlProps(id, ariaInvalid, ariaDescribedBy);
+  return (
+    <div className="relative">
+      <select {...rest} {...props} className={controlClasses(invalid, cn("h-13 cursor-pointer appearance-none pr-11 pl-[18px]", className))}>
+        {children}
+      </select>
+      <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-ink-2" strokeWidth={1.6} />
+    </div>
+  );
 }

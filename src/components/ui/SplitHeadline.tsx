@@ -9,6 +9,7 @@ const container: Variants = { hidden: {}, show: {} };
 
 type SplitHeadlineProps = {
   as?: "h1" | "h2" | "h3";
+  id?: string;
   /** Main text. */
   text: string;
   /** Accent word(s) at the end, in leaf ("Homes worth staying **for.**"). */
@@ -34,6 +35,7 @@ const split = (text: string | undefined, className?: string): Word[] =>
  */
 export function SplitHeadline({
   as: Tag = "h2",
+  id,
   text,
   accent,
   tail,
@@ -49,7 +51,7 @@ export function SplitHeadline({
   const offset = delay / 0.1;
 
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       <span className="sr-only">{sentence}</span>
       <motion.span
         aria-hidden

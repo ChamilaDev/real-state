@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
-import { useMemo, type ReactNode } from "react";
+import { useMemo, type ReactNode, type Ref } from "react";
 import { easeOutExpo, stagger as staggerVariants, viewportOnce } from "@/lib/motion";
 import { useSafeVariants } from "@/lib/use-safe-variants";
 
@@ -23,15 +23,17 @@ type RevealProps = {
    * this many seconds apart (cards 0.06–0.08, stats 0.1).
    */
   stagger?: number;
+  ref?: Ref<HTMLDivElement>;
 };
 
 /** Scroll reveal: rises 28px and fades in, once. Under reduced motion the content is simply shown. */
-export function Reveal({ children, className, delay = 0, trigger = "view", stagger }: RevealProps) {
+export function Reveal({ children, className, delay = 0, trigger = "view", stagger, ref }: RevealProps) {
   const group = stagger !== undefined;
   const base = useMemo(() => (stagger !== undefined ? staggerVariants(stagger, delay) : riseWithDelay), [stagger, delay]);
   const variants = useSafeVariants(base);
   return (
     <motion.div
+      ref={ref}
       className={className}
       variants={variants}
       custom={group ? undefined : delay}
