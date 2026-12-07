@@ -16,7 +16,7 @@ export function FeaturedPost() {
   return (
     <section aria-labelledby="featured-post" className="pb-20 lg:pb-[90px]">
       <div className="wrap grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
-        <Photo tone={p.tone} caption={journalPage.featuredPhoto} reveal priority className="h-[320px] rounded-[28px] md:h-[440px] lg:h-[520px] lg:rounded-[30px]" />
+        <Photo tone={p.tone} caption={journalPage.featuredPhoto} src={p.src} reveal priority className="h-[320px] rounded-[28px] md:h-[440px] lg:h-[520px] lg:rounded-[30px]" />
         <Reveal delay={0.3}>
           <div className="flex flex-wrap items-center gap-2.5">
             <Tag variant="green">{p.category}</Tag>

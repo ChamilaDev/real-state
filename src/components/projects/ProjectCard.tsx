@@ -15,7 +15,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
   return (
     <article className={cn("group h-full rounded-card", liftClasses)}>
       <div className="relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-colors duration-450 group-hover:border-transparent">
-        <Photo tone={p.tone} caption={`Render · ${p.name}`} alt="" zoom className="aspect-[5/4]">
+        <Photo tone={p.tone} caption={`Render · ${p.name}`} src={p.src} sizes="(max-width: 768px) 100vw, 33vw" alt="" zoom className="aspect-[5/4]">
           <Tag variant={statusTag[p.status]} className="absolute top-3.5 left-3.5">
             {p.status}
           </Tag>

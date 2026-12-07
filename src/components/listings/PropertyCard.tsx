@@ -25,7 +25,7 @@ export function PropertyCard({ listing, className, sizes = "(max-width: 768px) 9
   return (
     <article className={cn("group h-full rounded-card", liftClasses, className)}>
       <div className="relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-colors duration-450 group-hover:border-transparent">
-        <Photo tone={listing.tone} caption={listing.photo} alt="" zoom sizes={sizes} className="aspect-[4/3]">
+        <Photo tone={listing.tone} caption={listing.photo} src={listing.src} alt="" zoom sizes={sizes} className="aspect-[4/3]">
           <div className="pointer-events-none absolute top-3.5 left-3.5 z-[2] flex flex-wrap gap-1.5 pr-16">
             <Tag variant="green">{listing.mode === "buy" ? "For sale" : "For rent"}</Tag>
             <Tag>{listing.badge}</Tag>

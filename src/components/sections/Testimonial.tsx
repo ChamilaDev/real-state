@@ -33,7 +33,7 @@ export function Testimonial() {
               animate={{ opacity: 1, transition: { duration: 0.6, ease: easeOutExpo } }}
               exit={{ opacity: 0, transition: { duration: 0.6 } }}
             >
-              <Photo tone={t.tone} caption={t.photo} className="h-full" />
+              <Photo tone={t.tone} caption={t.photo} src={t.src} className="h-full" />
             </motion.div>
           </AnimatePresence>
         </Reveal>

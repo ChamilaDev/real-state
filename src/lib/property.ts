@@ -1,4 +1,4 @@
-import { agents, listings, propertyDetail, site, suburbs, type Listing, type Tone } from "@/content/site-content";
+import { agents, interiorImages, listings, propertyDetail, site, suburbs, type Listing, type Tone } from "@/content/site-content";
 import { formatPrice } from "@/lib/listing-filters";
 
 export type IconName = "pool" | "tree" | "sun" | "globe" | "file" | "leaf" | "shield" | "car" | "school" | "train" | "bath" | "bed";
@@ -19,7 +19,7 @@ export type PropertyView = {
   internal?: string;
   headline: string;
   description: string[];
-  gallery: { tone: Tone; caption: string }[];
+  gallery: { tone: Tone; caption: string; src?: string }[];
   photoCount: number;
   features: [IconName, string][];
   floorPlan: { note: string; ground: Room[]; upper?: Room[] };
@@ -122,6 +122,10 @@ export function getPropertyView(slug: string): PropertyView | null {
   const featureList = listing.features.map((f) => f.toLowerCase());
   const withFeatures = featureList.length ? `, with ${featureList.slice(0, -1).join(", ")}${featureList.length > 1 ? " and " : ""}${featureList.at(-1)}` : "";
   const tones = [listing.tone, ...propertyDetail.gallery.map((g) => g.tone).filter((t) => t !== listing.tone)].slice(0, 5);
+  // Cover first, then shared interiors rotated by the listing's position so neighbours differ.
+  const n = listings.indexOf(listing);
+  const pick = (list: string[]) => list[n % list.length];
+  const gallerySources = [listing.src, pick(interiorImages.living), pick(interiorImages.kitchen), pick(interiorImages.bedroom), pick(interiorImages.outdoor)];
   const ourListingsHere = listings.filter((h) => splitSuburb(h.suburb).suburbName === suburbName).length;
 
   return {
@@ -139,7 +143,7 @@ export function getPropertyView(slug: string): PropertyView | null {
         ? `Available to lease at ${formatPrice(listing)}. Inspect at one of the times below or ask ${agent.name.split(" ")[0]} for a private viewing. You can apply once for every home we lease.`
         : `Ask ${agent.name.split(" ")[0]} for the price guide, the contract of sale and recent comparable sales in the street. Inspect at one of the times below or book a private viewing.`,
     ],
-    gallery: tones.map((tone, i) => ({ tone, caption: i === 0 ? listing.photo : genericCaptions[i - 1] })),
+    gallery: tones.map((tone, i) => ({ tone, caption: i === 0 ? listing.photo : genericCaptions[i - 1], src: gallerySources[i] })),
     photoCount: 18 + listing.beds * 2,
     features: [
       ...listing.features.map((f) => featureRows[f]),

@@ -87,7 +87,7 @@ export function ListingMap({ items, city }: ListingMapProps) {
               href={`/property/${selected.slug}`}
               className="group flex items-center gap-4 rounded-[22px] border border-line bg-white p-3 shadow-float"
             >
-              <Photo tone={selected.tone} alt="" zoom className="h-[96px] w-[112px] flex-none rounded-[14px] sm:h-[110px] sm:w-[140px]" />
+              <Photo tone={selected.tone} src={selected.src} alt="" zoom sizes="140px" className="h-[96px] w-[112px] flex-none rounded-[14px] sm:h-[110px] sm:w-[140px]" />
               <div className="min-w-0">
                 <Tag variant="mint">{selected.badge}</Tag>
                 <p className="num mt-2 text-[21px] leading-tight text-forest">{formatPrice(selected)}</p>

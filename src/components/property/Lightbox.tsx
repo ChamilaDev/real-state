@@ -82,7 +82,7 @@ export function Lightbox({ open, onClose, photos, index, onStep, address }: Ligh
                   animate={{ opacity: 1, transition: fade }}
                   exit={{ opacity: 0, transition: fade }}
                 >
-                  <Photo tone={photo.tone} caption={photo.caption} alt={`${address}: ${photo.caption}`} sizes="100vw" className="size-full" />
+                  <Photo tone={photo.tone} caption={photo.caption} src={photo.src} alt={`${address}: ${photo.caption}`} sizes="100vw" className="size-full" />
                 </motion.div>
               </AnimatePresence>
             </motion.div>

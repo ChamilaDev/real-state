@@ -50,7 +50,7 @@ export function ArticleGrid() {
                   transition={{ layout: { duration: 0.5, ease: easeOutExpo } }}
                 >
                   <article className="group flex flex-col gap-4">
-                    <Photo tone={post.tone} alt="" zoom className="aspect-[4/3] rounded-card">
+                    <Photo tone={post.tone} src={post.src} sizes="(max-width: 768px) 100vw, 33vw" alt="" zoom className="aspect-[4/3] rounded-card">
                       <Tag className="absolute top-3.5 left-3.5">{post.cat}</Tag>
                     </Photo>
                     <p className="text-[12.5px] text-ink-3">

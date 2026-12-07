@@ -25,7 +25,7 @@ export function ProjectSpotlight() {
     <section aria-labelledby="spotlight-heading" className="overflow-hidden bg-forest py-24 text-night-1 lg:py-[120px]">
       <div className="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-[72px]">
         <div className="relative pb-10 lg:pb-0">
-          <Photo tone="dusk" caption={p.photo} captionPlacement="top-left" reveal className="h-[380px] rounded-panel md:h-[480px] lg:h-[560px]" />
+          <Photo tone="dusk" caption={p.photo} src={p.src} captionPlacement="top-left" reveal className="h-[380px] rounded-panel md:h-[480px] lg:h-[560px]" />
           <SalesProgress
             percent={sold}
             note={`${p.reserved} of ${p.residences} residences reserved`}
@@ -75,7 +75,7 @@ export function ProjectSpotlight() {
                   liftClasses,
                 )}
               >
-                <Photo tone={proj.tone} alt="" zoom className="h-[90px] w-[110px] flex-none rounded-[14px]" />
+                <Photo tone={proj.tone} src={proj.src} alt="" zoom sizes="110px" className="h-[90px] w-[110px] flex-none rounded-[14px]" />
                 <div className="min-w-0">
                   <p className="font-medium text-white">{proj.name}</p>
                   <p className="text-[12.5px] text-night-3">

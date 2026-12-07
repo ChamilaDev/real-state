@@ -30,7 +30,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="our-story" className="pb-24 lg:pb-[110px]">
         <div className="wrap">
-          <Photo tone="deep" caption={aboutPage.foundersPhoto} reveal priority className="h-[360px] rounded-[28px] md:h-[480px] lg:h-[620px] lg:rounded-hero" />
+          <Photo tone="deep" caption={aboutPage.foundersPhoto} src={aboutPage.foundersSrc} sizes="100vw" reveal priority className="h-[360px] rounded-[28px] md:h-[480px] lg:h-[620px] lg:rounded-hero" />
           <div className="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-2 lg:gap-20">
             <Reveal>
               <h2 id="our-story" className="text-d3">

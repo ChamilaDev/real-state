@@ -14,7 +14,7 @@ import { useSafeVariants } from "@/lib/use-safe-variants";
 import { cn } from "@/lib/utils";
 import { Lightbox } from "./Lightbox";
 
-export type GalleryPhoto = { tone: Tone; caption: string };
+export type GalleryPhoto = { tone: Tone; caption: string; src?: string };
 
 type GalleryProps = {
   photos: GalleryPhoto[];
@@ -60,22 +60,25 @@ export function Gallery({ photos, photoCount, address, modeLabel, badge }: Galle
           >
             <Photo
               tone={current.tone}
+              src={current.src}
               alt={`${address}: ${current.caption}`}
               priority={index === 0}
               sizes="(max-width: 1024px) 100vw, 66vw"
               className="size-full"
             />
             {/* Own caption chip: on phones it sits above the counter and arrows instead of beside them. */}
-            <span
-              aria-hidden
-              className={cn(
-                "absolute bottom-[72px] left-[18px] inline-flex items-center gap-[7px] rounded-full px-[11px] py-1.5 text-[11.5px] font-semibold sm:bottom-[18px]",
-                darkTones.includes(current.tone) ? "bg-forest/72 text-white" : "bg-white/88 text-forest",
-              )}
-            >
-              <Camera className="size-[13px]" strokeWidth={1.6} />
-              Photo · {current.caption}
-            </span>
+            {!current.src && (
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute bottom-[72px] left-[18px] inline-flex items-center gap-[7px] rounded-full px-[11px] py-1.5 text-[11.5px] font-semibold sm:bottom-[18px]",
+                  darkTones.includes(current.tone) ? "bg-forest/72 text-white" : "bg-white/88 text-forest",
+                )}
+              >
+                <Camera className="size-[13px]" strokeWidth={1.6} />
+                Photo · {current.caption}
+              </span>
+            )}
           </motion.div>
         </AnimatePresence>
 
@@ -109,7 +112,7 @@ export function Gallery({ photos, photoCount, address, modeLabel, badge }: Galle
               onClick={() => setIndex(i)}
               className="relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[14px] opacity-86 transition-opacity duration-250 hover:opacity-100 sm:rounded-[18px] lg:aspect-auto"
             >
-              <Photo tone={photo.tone} alt="" className="size-full" />
+              <Photo tone={photo.tone} src={photo.src} alt="" sizes="200px" className="size-full" />
             </motion.button>
           ),
         )}

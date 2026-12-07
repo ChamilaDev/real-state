@@ -28,7 +28,15 @@ export function SuburbGrid() {
                 href={`/buy?suburb=${encodeURIComponent(s.name)}`}
                 className={cn("group block h-full rounded-[26px]", s.large ? "h-[340px] md:h-[380px] lg:h-full" : "h-[220px] lg:h-full")}
               >
-                <Photo tone={s.tone} alt="" reveal zoom className="h-full rounded-[26px]">
+                <Photo
+                  tone={s.tone}
+                  src={s.src}
+                  sizes={s.large ? "(max-width: 768px) 100vw, 60vw" : "(max-width: 768px) 100vw, 30vw"}
+                  alt=""
+                  reveal
+                  zoom
+                  className="h-full rounded-[26px]"
+                >
                   {s.large ? (
                     <>
                       <div aria-hidden className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-forest/70" />
@@ -44,13 +52,17 @@ export function SuburbGrid() {
                       </div>
                     </>
                   ) : (
-                    <div className="absolute inset-x-6 bottom-[22px]">
-                      <p className="text-[12.5px] font-semibold tracking-[0.12em] text-ink-2 uppercase">{s.region}</p>
-                      <div className="mt-1 flex items-center justify-between gap-3">
-                        <h3 className="text-h4 text-[24px] text-ink">{s.name}</h3>
-                        <Tag className="num">{s.median}</Tag>
+                    <>
+                      {/* With a real photo the label needs a dark fade and white text to stay readable. */}
+                      {s.src && <div aria-hidden className="absolute inset-0 bg-linear-to-b from-transparent from-40% to-forest/75" />}
+                      <div className="absolute inset-x-6 bottom-[22px]">
+                        <p className={cn("text-[12.5px] font-semibold tracking-[0.12em] uppercase", s.src ? "text-mint" : "text-ink-2")}>{s.region}</p>
+                        <div className="mt-1 flex items-center justify-between gap-3">
+                          <h3 className={cn("text-h4 text-[24px]", s.src ? "text-white" : "text-ink")}>{s.name}</h3>
+                          <Tag className="num">{s.median}</Tag>
+                        </div>
                       </div>
-                    </div>
+                    </>
                   )}
                 </Photo>
               </Link>

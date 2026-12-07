@@ -18,7 +18,7 @@ export function FeaturedProjectCard() {
     <section aria-labelledby="featured-project" className="pb-24 lg:pb-[100px]">
       <div className="wrap">
         <div className="grid overflow-hidden rounded-[28px] bg-forest text-night-1 lg:grid-cols-[1.3fr_1fr] lg:rounded-hero">
-          <Photo tone="dusk" caption={projectsPage.featuredPhoto} reveal className="min-h-[340px] md:min-h-[440px] lg:min-h-[560px]">
+          <Photo tone="dusk" caption={projectsPage.featuredPhoto} src={projectsPage.featuredSrc} reveal className="min-h-[340px] md:min-h-[440px] lg:min-h-[560px]">
             <Tag variant="green" className="absolute top-[22px] left-[22px]">
               Selling now · {sold}% sold
             </Tag>

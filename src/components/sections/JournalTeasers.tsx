@@ -6,7 +6,7 @@ import { featuredPost, home, posts } from "@/content/site-content";
 import { SectionHeading } from "./SectionHeading";
 
 const teasers = [
-  { cat: "Market", title: featuredPost.title, mins: featuredPost.mins, tone: featuredPost.tone },
+  { cat: "Market", title: featuredPost.title, mins: featuredPost.mins, tone: featuredPost.tone, src: featuredPost.src },
   ...posts.slice(0, 2),
 ];
 
@@ -29,7 +29,7 @@ export function JournalTeasers() {
           {teasers.map((post) => (
             <RevealItem key={post.title}>
               <Link href="/journal" className="group flex flex-col gap-[18px]">
-                <Photo tone={post.tone} alt="" reveal zoom className="aspect-[4/3] rounded-card" />
+                <Photo tone={post.tone} src={post.src} sizes="(max-width: 768px) 100vw, 33vw" alt="" reveal zoom className="aspect-[4/3] rounded-card" />
                 <p className="text-[12.5px] font-semibold tracking-[0.1em] text-ink-3 uppercase">
                   {post.cat} · {post.mins} min
                 </p>

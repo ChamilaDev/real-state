@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", title, description, url: path, siteName: site.name, locale: "en_AU" },
+    openGraph: { type: "website", title, description, url: path, siteName: site.name, locale: "en_AU", ...(listing.src && { images: [listing.src] }) },
   };
 }
 
@@ -61,6 +61,7 @@ function listingJsonLd(view: PropertyView) {
     name: `${listing.address}, ${listing.suburb}`,
     description: [view.headline, ...view.description].join(" "),
     datePosted,
+    ...(view.gallery.some((g) => g.src) && { image: view.gallery.flatMap((g) => (g.src ? [`${siteUrl}${g.src}`] : [])) }),
     offers: {
       "@type": "Offer",
       businessFunction: listing.mode === "buy" ? "http://purl.org/goodrelations/v1#Sell" : "http://purl.org/goodrelations/v1#LeaseOut",

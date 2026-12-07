@@ -20,7 +20,7 @@ export function CareersBand() {
               {c.cta}
             </Button>
           </Reveal>
-          <Photo tone={c.tone} caption={c.photo} reveal className="min-h-[300px] md:min-h-[420px]" />
+          <Photo tone={c.tone} caption={c.photo} src={c.src} reveal className="min-h-[300px] md:min-h-[420px]" />
         </div>
       </div>
     </section>

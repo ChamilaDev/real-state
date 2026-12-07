@@ -34,7 +34,7 @@ export const homeStats = [
 
 // ───────── Home ─────────
 export const home = {
-  hero: { eyebrow: "Sydney · Melbourne · since 1999", title: "Homes worth staying", accent: "for.", photo: "Mosman, harbour light at dusk" },
+  hero: { eyebrow: "Sydney · Melbourne · since 1999", title: "Homes worth staying", accent: "for.", photo: "Sydney Harbour at dusk", src: "/images/home/hero.jpg" },
   intro: {
     eyebrow: "Laurel & Vale",
     title: "We sell homes the way we’d want our own sold.",
@@ -59,25 +59,25 @@ export type Listing = {
   slug: string; address: string; suburb: string; city: City; mode: Mode; type: PropertyType;
   price: number; // AUD; weekly rent for mode "rent"
   beds: number; baths: number; cars: number; area: string; features: Feature[];
-  tone: Tone; photo: string; badge: string; daysListed: number; featuredRank: number;
+  tone: Tone; photo: string; src?: string; badge: string; daysListed: number; featuredRank: number;
   map: { x: number; y: number }; // % position on the stylised map
   agent: string; // agent slug
 };
 export const listings: Listing[] = [
-  { slug: "14-wattle-crescent-mosman", address: "14 Wattle Crescent", suburb: "Mosman NSW 2088", city: "Sydney", mode: "buy", type: "House", price: 4850000, beds: 5, baths: 3, cars: 2, area: "812 m²", features: ["Pool", "Garden", "Water views", "Study"], tone: "sage", photo: "Garden facade", badge: "New", daysListed: 2, featuredRank: 1, map: { x: 63, y: 26 }, agent: "olivia-chen" },
-  { slug: "7-22-ocean-street-bondi", address: "7/22 Ocean Street", suburb: "Bondi NSW 2026", city: "Sydney", mode: "buy", type: "Apartment", price: 1690000, beds: 2, baths: 2, cars: 1, area: "104 m²", features: ["Water views", "Balcony"], tone: "mist", photo: "Ocean balcony", badge: "Open Sat 10:15", daysListed: 6, featuredRank: 4, map: { x: 80, y: 52 }, agent: "aisha-rahman" },
-  { slug: "3-bay-road-brighton", address: "3 Bay Road", suburb: "Brighton VIC 3186", city: "Melbourne", mode: "buy", type: "House", price: 5900000, beds: 5, baths: 4, cars: 3, area: "1,020 m²", features: ["Pool", "Garden", "Water views"], tone: "sand", photo: "Pool terrace", badge: "Auction Sat 13 Dec", daysListed: 9, featuredRank: 2, map: { x: 34, y: 82 }, agent: "james-whitfield" },
-  { slug: "38-rathdowne-street-carlton", address: "38 Rathdowne Street", suburb: "Carlton VIC 3053", city: "Melbourne", mode: "buy", type: "Terrace", price: 2150000, beds: 3, baths: 2, cars: 1, area: "210 m²", features: ["Garden", "Study"], tone: "clay", photo: "Victorian facade", badge: "Price guide", daysListed: 12, featuredRank: 6, map: { x: 28, y: 44 }, agent: "marcus-webb" },
-  { slug: "9-lantana-avenue-wahroonga", address: "9 Lantana Avenue", suburb: "Wahroonga NSW 2076", city: "Sydney", mode: "buy", type: "House", price: 3375000, beds: 4, baths: 3, cars: 2, area: "1,140 m²", features: ["Pool", "Garden", "Study"], tone: "olive", photo: "Rear garden", badge: "New", daysListed: 3, featuredRank: 3, map: { x: 52, y: 12 }, agent: "ravi-menon" },
-  { slug: "21-gipps-street-paddington", address: "21 Gipps Street", suburb: "Paddington NSW 2021", city: "Sydney", mode: "buy", type: "Terrace", price: 2780000, beds: 3, baths: 2, cars: 0, area: "180 m²", features: ["Garden"], tone: "stone", photo: "Courtyard", badge: "Off-market preview", daysListed: 1, featuredRank: 5, map: { x: 72, y: 62 }, agent: "aisha-rahman" },
-  { slug: "66-elgin-street-hawthorn", address: "66 Elgin Street", suburb: "Hawthorn VIC 3122", city: "Melbourne", mode: "buy", type: "Townhouse", price: 1940000, beds: 3, baths: 2, cars: 2, area: "240 m²", features: ["Garden", "Study"], tone: "mist", photo: "Kitchen and dining", badge: "Open Sat 11:00", daysListed: 15, featuredRank: 8, map: { x: 44, y: 36 }, agent: "marcus-webb" },
-  { slug: "11-kooyong-road-toorak", address: "11 Kooyong Road", suburb: "Toorak VIC 3142", city: "Melbourne", mode: "buy", type: "House", price: 4200000, beds: 4, baths: 3, cars: 2, area: "760 m²", features: ["Pool", "Garden"], tone: "dusk", photo: "Front gates", badge: "Expressions of interest", daysListed: 20, featuredRank: 7, map: { x: 40, y: 58 }, agent: "marcus-webb" },
-  { slug: "45-fitzroy-street-st-kilda", address: "45 Fitzroy Street", suburb: "St Kilda VIC 3182", city: "Melbourne", mode: "buy", type: "Apartment", price: 865000, beds: 2, baths: 1, cars: 1, area: "82 m²", features: ["Balcony"], tone: "sand", photo: "Light-filled living", badge: "Price guide", daysListed: 26, featuredRank: 9, map: { x: 24, y: 70 }, agent: "james-whitfield" },
-  { slug: "2-15-the-esplanade-manly", address: "2/15 The Esplanade", suburb: "Manly NSW 2095", city: "Sydney", mode: "rent", type: "Apartment", price: 1400, beds: 3, baths: 2, cars: 1, area: "168 m²", features: ["Water views", "Balcony"], tone: "mist", photo: "Living room to the beach", badge: "Available now", daysListed: 2, featuredRank: 1, map: { x: 74, y: 18 }, agent: "tom-gallagher" },
-  { slug: "18-ridge-road-kew", address: "18 Ridge Road", suburb: "Kew VIC 3101", city: "Melbourne", mode: "rent", type: "House", price: 2100, beds: 4, baths: 3, cars: 2, area: "690 m²", features: ["Pool", "Garden", "Study"], tone: "olive", photo: "Garden pavilion", badge: "Inspect Sat 12:30", daysListed: 5, featuredRank: 2, map: { x: 46, y: 30 }, agent: "hannah-brooks" },
-  { slug: "501-88-southbank-boulevard-southbank", address: "501/88 Southbank Boulevard", suburb: "Southbank VIC 3006", city: "Melbourne", mode: "rent", type: "Apartment", price: 1150, beds: 2, baths: 2, cars: 1, area: "96 m²", features: ["Balcony", "Water views"], tone: "stone", photo: "City view living", badge: "Furnished option", daysListed: 8, featuredRank: 3, map: { x: 36, y: 50 }, agent: "hannah-brooks" },
-  { slug: "6-30-ben-boyd-road-neutral-bay", address: "6/30 Ben Boyd Road", suburb: "Neutral Bay NSW 2089", city: "Sydney", mode: "rent", type: "Townhouse", price: 1250, beds: 3, baths: 2, cars: 1, area: "150 m²", features: ["Garden"], tone: "sand", photo: "Private courtyard", badge: "Pets considered", daysListed: 4, featuredRank: 4, map: { x: 62, y: 40 }, agent: "tom-gallagher" },
-  { slug: "12-4-crown-street-surry-hills", address: "12/4 Crown Street", suburb: "Surry Hills NSW 2010", city: "Sydney", mode: "rent", type: "Apartment", price: 850, beds: 1, baths: 1, cars: 0, area: "58 m²", features: ["Balcony"], tone: "dusk", photo: "Loft bedroom", badge: "Available 20 Dec", daysListed: 11, featuredRank: 5, map: { x: 70, y: 66 }, agent: "tom-gallagher" },
+  { slug: "14-wattle-crescent-mosman", address: "14 Wattle Crescent", suburb: "Mosman NSW 2088", city: "Sydney", mode: "buy", type: "House", price: 4850000, beds: 5, baths: 3, cars: 2, area: "812 m²", features: ["Pool", "Garden", "Water views", "Study"], tone: "sage", photo: "Garden facade", src: "/images/listings/mosman.jpg", badge: "New", daysListed: 2, featuredRank: 1, map: { x: 63, y: 26 }, agent: "olivia-chen" },
+  { slug: "7-22-ocean-street-bondi", address: "7/22 Ocean Street", suburb: "Bondi NSW 2026", city: "Sydney", mode: "buy", type: "Apartment", price: 1690000, beds: 2, baths: 2, cars: 1, area: "104 m²", features: ["Water views", "Balcony"], tone: "mist", photo: "Ocean balcony", src: "/images/listings/bondi.jpg", badge: "Open Sat 10:15", daysListed: 6, featuredRank: 4, map: { x: 80, y: 52 }, agent: "aisha-rahman" },
+  { slug: "3-bay-road-brighton", address: "3 Bay Road", suburb: "Brighton VIC 3186", city: "Melbourne", mode: "buy", type: "House", price: 5900000, beds: 5, baths: 4, cars: 3, area: "1,020 m²", features: ["Pool", "Garden", "Water views"], tone: "sand", photo: "Pool terrace", src: "/images/listings/brighton.jpg", badge: "Auction Sat 13 Dec", daysListed: 9, featuredRank: 2, map: { x: 34, y: 82 }, agent: "james-whitfield" },
+  { slug: "38-rathdowne-street-carlton", address: "38 Rathdowne Street", suburb: "Carlton VIC 3053", city: "Melbourne", mode: "buy", type: "Terrace", price: 2150000, beds: 3, baths: 2, cars: 1, area: "210 m²", features: ["Garden", "Study"], tone: "clay", photo: "Victorian facade", src: "/images/listings/carlton.jpg", badge: "Price guide", daysListed: 12, featuredRank: 6, map: { x: 28, y: 44 }, agent: "marcus-webb" },
+  { slug: "9-lantana-avenue-wahroonga", address: "9 Lantana Avenue", suburb: "Wahroonga NSW 2076", city: "Sydney", mode: "buy", type: "House", price: 3375000, beds: 4, baths: 3, cars: 2, area: "1,140 m²", features: ["Pool", "Garden", "Study"], tone: "olive", photo: "Rear garden", src: "/images/listings/wahroonga.jpg", badge: "New", daysListed: 3, featuredRank: 3, map: { x: 52, y: 12 }, agent: "ravi-menon" },
+  { slug: "21-gipps-street-paddington", address: "21 Gipps Street", suburb: "Paddington NSW 2021", city: "Sydney", mode: "buy", type: "Terrace", price: 2780000, beds: 3, baths: 2, cars: 0, area: "180 m²", features: ["Garden"], tone: "stone", photo: "Courtyard", src: "/images/listings/paddington.jpg", badge: "Off-market preview", daysListed: 1, featuredRank: 5, map: { x: 72, y: 62 }, agent: "aisha-rahman" },
+  { slug: "66-elgin-street-hawthorn", address: "66 Elgin Street", suburb: "Hawthorn VIC 3122", city: "Melbourne", mode: "buy", type: "Townhouse", price: 1940000, beds: 3, baths: 2, cars: 2, area: "240 m²", features: ["Garden", "Study"], tone: "mist", photo: "Kitchen and dining", src: "/images/listings/hawthorn.jpg", badge: "Open Sat 11:00", daysListed: 15, featuredRank: 8, map: { x: 44, y: 36 }, agent: "marcus-webb" },
+  { slug: "11-kooyong-road-toorak", address: "11 Kooyong Road", suburb: "Toorak VIC 3142", city: "Melbourne", mode: "buy", type: "House", price: 4200000, beds: 4, baths: 3, cars: 2, area: "760 m²", features: ["Pool", "Garden"], tone: "dusk", photo: "Front gates", src: "/images/listings/toorak.jpg", badge: "Expressions of interest", daysListed: 20, featuredRank: 7, map: { x: 40, y: 58 }, agent: "marcus-webb" },
+  { slug: "45-fitzroy-street-st-kilda", address: "45 Fitzroy Street", suburb: "St Kilda VIC 3182", city: "Melbourne", mode: "buy", type: "Apartment", price: 865000, beds: 2, baths: 1, cars: 1, area: "82 m²", features: ["Balcony"], tone: "sand", photo: "Light-filled living", src: "/images/listings/st-kilda.jpg", badge: "Price guide", daysListed: 26, featuredRank: 9, map: { x: 24, y: 70 }, agent: "james-whitfield" },
+  { slug: "2-15-the-esplanade-manly", address: "2/15 The Esplanade", suburb: "Manly NSW 2095", city: "Sydney", mode: "rent", type: "Apartment", price: 1400, beds: 3, baths: 2, cars: 1, area: "168 m²", features: ["Water views", "Balcony"], tone: "mist", photo: "Living room to the beach", src: "/images/listings/manly.jpg", badge: "Available now", daysListed: 2, featuredRank: 1, map: { x: 74, y: 18 }, agent: "tom-gallagher" },
+  { slug: "18-ridge-road-kew", address: "18 Ridge Road", suburb: "Kew VIC 3101", city: "Melbourne", mode: "rent", type: "House", price: 2100, beds: 4, baths: 3, cars: 2, area: "690 m²", features: ["Pool", "Garden", "Study"], tone: "olive", photo: "Garden pavilion", src: "/images/listings/kew.jpg", badge: "Inspect Sat 12:30", daysListed: 5, featuredRank: 2, map: { x: 46, y: 30 }, agent: "hannah-brooks" },
+  { slug: "501-88-southbank-boulevard-southbank", address: "501/88 Southbank Boulevard", suburb: "Southbank VIC 3006", city: "Melbourne", mode: "rent", type: "Apartment", price: 1150, beds: 2, baths: 2, cars: 1, area: "96 m²", features: ["Balcony", "Water views"], tone: "stone", photo: "City view living", src: "/images/listings/southbank.jpg", badge: "Furnished option", daysListed: 8, featuredRank: 3, map: { x: 36, y: 50 }, agent: "hannah-brooks" },
+  { slug: "6-30-ben-boyd-road-neutral-bay", address: "6/30 Ben Boyd Road", suburb: "Neutral Bay NSW 2089", city: "Sydney", mode: "rent", type: "Townhouse", price: 1250, beds: 3, baths: 2, cars: 1, area: "150 m²", features: ["Garden"], tone: "sand", photo: "Private courtyard", src: "/images/listings/neutral-bay.jpg", badge: "Pets considered", daysListed: 4, featuredRank: 4, map: { x: 62, y: 40 }, agent: "tom-gallagher" },
+  { slug: "12-4-crown-street-surry-hills", address: "12/4 Crown Street", suburb: "Surry Hills NSW 2010", city: "Sydney", mode: "rent", type: "Apartment", price: 850, beds: 1, baths: 1, cars: 0, area: "58 m²", features: ["Balcony"], tone: "dusk", photo: "Loft bedroom", src: "/images/listings/surry-hills.jpg", badge: "Available 20 Dec", daysListed: 11, featuredRank: 5, map: { x: 70, y: 66 }, agent: "tom-gallagher" },
 ];
 export const featuredSlugs = ["14-wattle-crescent-mosman", "3-bay-road-brighton", "2-15-the-esplanade-manly"];
 export const listingTotals = { buy: 214, rent: 96 }; // agency-wide counts shown in copy; the sample list above is what filters run on
@@ -90,6 +90,14 @@ export const listingsPage = {
   well: { title: "Not finding it?", text: "40% of our sales happen before a listing goes online. Tell us what you want and we’ll call first.", link: "Join the buyer list", href: "/contact?type=Buying" },
   empty: { title: "No homes match all of those filters", text: "Try removing a feature or widening the price. Or join the buyer list and we’ll call you when one comes up." },
   pages: 18, // agency-wide result pages shown in the (visual-only) pagination
+};
+
+// Interior and outdoor photos shared by the generic property galleries (rotated per listing).
+export const interiorImages = {
+  living: ["/images/interiors/living-1.jpg", "/images/interiors/living-2.jpg"],
+  kitchen: ["/images/interiors/kitchen-1.jpg", "/images/interiors/kitchen-2.jpg", "/images/interiors/kitchen-3.jpg"],
+  bedroom: ["/images/interiors/bedroom-1.jpg", "/images/interiors/bedroom-2.jpg", "/images/interiors/bedroom-3.jpg", "/images/interiors/bedroom-4.jpg"],
+  outdoor: ["/images/interiors/outdoor-1.jpg", "/images/interiors/outdoor-2.jpg"],
 };
 
 // Full detail for the designed property page. Other listings reuse the template with their own fields and generic copy.
@@ -106,9 +114,9 @@ export const propertyDetail = {
     "The ground floor runs as one long room: a kitchen in oak and honed marble, a dining space under a lantern skylight, and a family room with a wood fire. Upstairs, the main suite takes the whole east wing, with a dressing room and a balcony over the treetops.",
   ],
   gallery: [
-    { tone: "sage" as Tone, caption: "Garden facade" }, { tone: "stone" as Tone, caption: "Living room, north light" },
-    { tone: "clay" as Tone, caption: "Kitchen and dining" }, { tone: "mist" as Tone, caption: "Harbour view from main bedroom" },
-    { tone: "olive" as Tone, caption: "Pool and rear garden" },
+    { tone: "sage" as Tone, caption: "Garden facade", src: "/images/listings/mosman.jpg" }, { tone: "stone" as Tone, caption: "Living room, north light", src: "/images/interiors/living-1.jpg" },
+    { tone: "clay" as Tone, caption: "Kitchen and dining", src: "/images/interiors/kitchen-1.jpg" }, { tone: "mist" as Tone, caption: "Harbour view from main bedroom", src: "/images/interiors/bedroom-1.jpg" },
+    { tone: "olive" as Tone, caption: "Pool and rear garden", src: "/images/interiors/outdoor-1.jpg" },
   ],
   photoCount: 32,
   features: [
@@ -147,11 +155,11 @@ export const propertyPage = {
 };
 
 export const suburbs = [
-  { name: "Mosman", region: "Lower North Shore · NSW", median: "$4.62M", note: "median house · 38 for sale", tone: "deep" as Tone, large: true },
-  { name: "Bondi", region: "Eastern Suburbs", median: "$1.85M", tone: "sage" as Tone },
-  { name: "Carlton", region: "Inner North · VIC", median: "$1.72M", tone: "clay" as Tone },
-  { name: "Brighton", region: "Bayside · VIC", median: "$3.95M", tone: "mist" as Tone },
-  { name: "Paddington", region: "Eastern Suburbs", median: "$2.68M", tone: "sand" as Tone },
+  { name: "Mosman", src: "/images/suburbs/mosman.jpg", region: "Lower North Shore · NSW", median: "$4.62M", note: "median house · 38 for sale", tone: "deep" as Tone, large: true },
+  { name: "Bondi", src: "/images/suburbs/bondi.jpg", region: "Eastern Suburbs", median: "$1.85M", tone: "sage" as Tone },
+  { name: "Carlton", src: "/images/suburbs/carlton.jpg", region: "Inner North · VIC", median: "$1.72M", tone: "clay" as Tone },
+  { name: "Brighton", src: "/images/suburbs/brighton.jpg", region: "Bayside · VIC", median: "$3.95M", tone: "mist" as Tone },
+  { name: "Paddington", src: "/images/suburbs/paddington.jpg", region: "Eastern Suburbs", median: "$2.68M", tone: "sand" as Tone },
 ];
 export const marqueeSuburbs = ["Mosman", "Bondi", "Paddington", "Wahroonga", "Manly", "Carlton", "Hawthorn", "Brighton", "Kew"];
 
@@ -164,9 +172,9 @@ export const services = [
 
 // Sample copy for the design — replace with real, consented reviews.
 export const testimonials = [
-  { quote: "Aisha told us the honest number at the first meeting, then beat it by $310,000 on auction day. We never once felt rushed.", name: "Claire & Dev Mehta", initials: "CM", meta: "Sold in Paddington · 4 weeks on market", photo: "Sold · 21 Gipps Street, Paddington", tone: "stone" as Tone },
-  { quote: "We’d been burnt by an inflated appraisal before. Olivia’s range was lower, and it was right: sold in nineteen days, $40,000 above the top of it.", name: "Priya Natarajan", initials: "PN", meta: "Sold in Cremorne · 19 days on market", photo: "Sold · Cremorne Point apartment", tone: "sand" as Tone },
-  { quote: "Marcus sent a report every Monday without fail. When the first offer came in under reserve, he told us to wait, and he was right.", name: "Tom & Gabe Lindqvist", initials: "TL", meta: "Sold in Toorak · 5 weeks on market", photo: "Sold · Toorak garden house", tone: "olive" as Tone },
+  { quote: "Aisha told us the honest number at the first meeting, then beat it by $310,000 on auction day. We never once felt rushed.", name: "Claire & Dev Mehta", initials: "CM", meta: "Sold in Paddington · 4 weeks on market", photo: "Sold · 21 Gipps Street, Paddington", src: "/images/testimonials/paddington.jpg", tone: "stone" as Tone },
+  { quote: "We’d been burnt by an inflated appraisal before. Olivia’s range was lower, and it was right: sold in nineteen days, $40,000 above the top of it.", name: "Priya Natarajan", initials: "PN", meta: "Sold in Cremorne · 19 days on market", photo: "Sold · Cremorne Point apartment", src: "/images/testimonials/cremorne.jpg", tone: "sand" as Tone },
+  { quote: "Marcus sent a report every Monday without fail. When the first offer came in under reserve, he told us to wait, and he was right.", name: "Tom & Gabe Lindqvist", initials: "TL", meta: "Sold in Toorak · 5 weeks on market", photo: "Sold · Toorak garden house", src: "/images/testimonials/toorak.jpg", tone: "olive" as Tone },
 ];
 
 // ───────── Projects ─────────
@@ -175,17 +183,18 @@ export const featuredProject = {
   name: "The Arbor", place: "Crows Nest NSW", architect: "Halden Architects", residences: 64, reserved: 45, completion: "mid 2028",
   blurb: "Sixty-four homes around a planted courtyard by Halden Architects. Five minutes to Crows Nest metro, with a rooftop garden, residents’ lounge and 1:1 EV parking.",
   photo: "Render · The Arbor, north facade",
+  src: "/images/projects/the-arbor.jpg",
   spotlight: "Sixty-four residences around a planted courtyard, five minutes’ walk from the new metro. Designed by Halden Architects, completing mid-2028.",
   highlights: [["$1.25M", "from, 2 bedroom"], ["1–4 bed", "apartments & sky homes"], ["2028", "estimated completion"]],
   prices: [["1 bedroom", "from $865,000"], ["2 bedroom", "from $1,250,000"], ["3 bedroom", "from $2,180,000"], ["Sky homes", "from $3,900,000"]],
 };
-export const projects: { name: string; place: string; city: City; status: ProjectStatus; kind: string; from: string; done: string; sold: number; tone: Tone; architect: string }[] = [
-  { name: "Elm & Field", place: "Hawthorn VIC", city: "Melbourne", status: "Selling now", kind: "28 townhomes", from: "From $1,940,000", done: "Completes late 2027", sold: 54, tone: "olive", architect: "Wardle & Pike" },
-  { name: "Saltbush", place: "Cronulla NSW", city: "Sydney", status: "Selling now", kind: "42 apartments", from: "From $1,100,000", done: "Completes mid 2027", sold: 81, tone: "sand", architect: "Coast Studio" },
-  { name: "Laneway House", place: "Fitzroy VIC", city: "Melbourne", status: "Final release", kind: "18 lofts", from: "From $985,000", done: "Ready early 2027", sold: 89, tone: "clay", architect: "Rook Architects" },
-  { name: "Parkline", place: "Chatswood NSW", city: "Sydney", status: "Coming soon", kind: "96 apartments", from: "Register for pricing", done: "Launching Feb 2027", sold: 0, tone: "mist", architect: "Halden Architects" },
-  { name: "The Orchard", place: "Kew VIC", city: "Melbourne", status: "Coming soon", kind: "12 garden residences", from: "Register for pricing", done: "Launching Mar 2027", sold: 0, tone: "sage", architect: "Studio Foley" },
-  { name: "Harbourside Row", place: "Balmain NSW", city: "Sydney", status: "Selling now", kind: "9 terraces", from: "From $3,250,000", done: "Completes 2028", sold: 33, tone: "stone", architect: "Marlowe Gray" },
+export const projects: { name: string; place: string; city: City; status: ProjectStatus; kind: string; from: string; done: string; sold: number; tone: Tone; architect: string; src?: string }[] = [
+  { name: "Elm & Field", src: "/images/projects/elm-and-field.jpg", place: "Hawthorn VIC", city: "Melbourne", status: "Selling now", kind: "28 townhomes", from: "From $1,940,000", done: "Completes late 2027", sold: 54, tone: "olive", architect: "Wardle & Pike" },
+  { name: "Saltbush", src: "/images/projects/saltbush.jpg", place: "Cronulla NSW", city: "Sydney", status: "Selling now", kind: "42 apartments", from: "From $1,100,000", done: "Completes mid 2027", sold: 81, tone: "sand", architect: "Coast Studio" },
+  { name: "Laneway House", src: "/images/projects/laneway-house.jpg", place: "Fitzroy VIC", city: "Melbourne", status: "Final release", kind: "18 lofts", from: "From $985,000", done: "Ready early 2027", sold: 89, tone: "clay", architect: "Rook Architects" },
+  { name: "Parkline", src: "/images/projects/parkline.jpg", place: "Chatswood NSW", city: "Sydney", status: "Coming soon", kind: "96 apartments", from: "Register for pricing", done: "Launching Feb 2027", sold: 0, tone: "mist", architect: "Halden Architects" },
+  { name: "The Orchard", src: "/images/projects/the-orchard.jpg", place: "Kew VIC", city: "Melbourne", status: "Coming soon", kind: "12 garden residences", from: "Register for pricing", done: "Launching Mar 2027", sold: 0, tone: "sage", architect: "Studio Foley" },
+  { name: "Harbourside Row", src: "/images/projects/harbourside-row.jpg", place: "Balmain NSW", city: "Sydney", status: "Selling now", kind: "9 terraces", from: "From $3,250,000", done: "Completes 2028", sold: 33, tone: "stone", architect: "Marlowe Gray" },
 ];
 export const projectStats = [["7", "projects selling"], ["612", "residences sold off the plan"], ["0", "projects we’ve sold that failed to complete"]];
 export const projectsPage = {
@@ -193,6 +202,7 @@ export const projectsPage = {
   title: "Buy before it’s", accent: "built.",
   lead: "We represent seven boutique developments across Sydney and Melbourne. Every one has been visited by our projects team before we agree to sell it.",
   featuredPhoto: "Render · The Arbor courtyard",
+  featuredSrc: "/images/projects/the-arbor.jpg",
   visit: "Book a display suite visit",
   listEyebrow: "All developments", listTitle: "Selling and coming soon",
   filters: ["All", "Sydney", "Melbourne", "Selling now", "Coming soon"] as const,
@@ -232,7 +242,7 @@ export const agentsPage = {
     title: "Join an agency that still answers the phone.",
     lead: "We’re hiring a sales associate in Bondi and a property manager in Hawthorn. Salaried roles, shared commission, and no cold-calling quotas.",
     cta: "See open roles", href: "/contact?type=Something%20else",
-    photo: "Photo · The Neutral Bay office", tone: "olive" as Tone,
+    photo: "Photo · The Neutral Bay office", src: "/images/about/sydney-office.jpg", tone: "olive" as Tone,
   },
 };
 /** Card stat line: Sales → "412 sold · 17 days on market"; Leasing → "540 leased · 9 days to lease"; Projects → "612 sold · 7 projects". */
@@ -262,31 +272,33 @@ export const about = {
 export const aboutPage = {
   eyebrow: "About Laurel & Vale",
   title: "An independent agency,", tail: "still run by its founders.",
-  foundersPhoto: "Photo · Founders Anna Laurel and David Vale outside the first Mosman office",
+  foundersPhoto: "Photo · Sydney Harbour at night, where the agency began in 1999",
+  foundersSrc: "/images/about/sydney-skyline.jpg",
   timelineEyebrow: "Since 1999",
   valuesEyebrow: "How we work", valuesTitle: "Four things we won’t compromise on.",
   leadersEyebrow: "Leadership", leadersTitle: "The people in charge", allAgents: "Meet all 42 agents",
   officesEyebrow: "Our offices",
   officePhotos: { Sydney: "Photo · Neutral Bay office", Melbourne: "Photo · South Yarra office" },
+  officeSrcs: { Sydney: "/images/about/sydney-office.jpg", Melbourne: "/images/about/melbourne-office.jpg" },
 };
 
 // ───────── Journal ─────────
-export const featuredPost = { category: "Market report", title: "Spring 2026: what sold, what didn’t, and why the North Shore held up", excerpt: "Clearance rates, price movements and buyer behaviour from 318 of our own campaigns this spring, suburb by suburb.", mins: 12, date: "4 Dec 2026", author: "Olivia Chen", authorRole: "Principal, Lower North Shore", tone: "olive" as Tone };
+export const featuredPost = { category: "Market report", title: "Spring 2026: what sold, what didn’t, and why the North Shore held up", excerpt: "Clearance rates, price movements and buyer behaviour from 318 of our own campaigns this spring, suburb by suburb.", mins: 12, date: "4 Dec 2026", author: "Olivia Chen", authorRole: "Principal, Lower North Shore", tone: "olive" as Tone, src: "/images/journal/featured.jpg" };
 export const journalCategories = ["All", "Market", "Buying", "Selling", "Renting", "Suburbs"] as const;
 export const posts = [
-  { cat: "Selling", title: "Auction or private treaty? How we decide with every vendor", mins: 8, date: "2 Dec 2026", tone: "clay" as Tone },
-  { cat: "Buying", title: "Buying off the plan in 2026: seven questions to ask before you sign", mins: 5, date: "27 Nov 2026", tone: "mist" as Tone },
-  { cat: "Suburbs", title: "Why young families are choosing Wahroonga over the inner west", mins: 6, date: "20 Nov 2026", tone: "olive" as Tone },
-  { cat: "Renting", title: "How to stand out on a rental application (from the people reading them)", mins: 4, date: "14 Nov 2026", tone: "sand" as Tone },
-  { cat: "Market", title: "Melbourne’s quiet recovery: Bayside and the inner east lead the way", mins: 7, date: "6 Nov 2026", tone: "stone" as Tone },
-  { cat: "Selling", title: "The $8,000 pre-sale fix list that added $140,000 in Paddington", mins: 5, date: "30 Oct 2026", tone: "sage" as Tone },
+  { cat: "Selling", title: "Auction or private treaty? How we decide with every vendor", mins: 8, date: "2 Dec 2026", src: "/images/journal/auction.jpg", tone: "clay" as Tone },
+  { cat: "Buying", title: "Buying off the plan in 2026: seven questions to ask before you sign", mins: 5, date: "27 Nov 2026", src: "/images/journal/off-the-plan.jpg", tone: "mist" as Tone },
+  { cat: "Suburbs", title: "Why young families are choosing Wahroonga over the inner west", mins: 6, date: "20 Nov 2026", src: "/images/journal/wahroonga.jpg", tone: "olive" as Tone },
+  { cat: "Renting", title: "How to stand out on a rental application (from the people reading them)", mins: 4, date: "14 Nov 2026", src: "/images/journal/renting.jpg", tone: "sand" as Tone },
+  { cat: "Market", title: "Melbourne’s quiet recovery: Bayside and the inner east lead the way", mins: 7, date: "6 Nov 2026", src: "/images/journal/melbourne.jpg", tone: "stone" as Tone },
+  { cat: "Selling", title: "The $8,000 pre-sale fix list that added $140,000 in Paddington", mins: 5, date: "30 Oct 2026", src: "/images/journal/pre-sale.jpg", tone: "sage" as Tone },
 ];
 
 export const journalPage = {
   eyebrow: "Journal",
   title: "Market", accent: "notes.",
   lead: "What we’re seeing at auctions and inspections across Sydney and Melbourne, written by the agents running them.",
-  featuredPhoto: "Photo · Saturday auction, Mosman",
+  featuredPhoto: "Photo · Aerial view over the suburbs",
   readReport: "Read the report",
   latestTitle: "Latest articles",
   reports: { title: "Suburb reports, free", text: "Median prices, days on market and recent sales for 40 suburbs, updated monthly from our own data.", cta: "Download a report", href: "/contact?type=Something%20else" },

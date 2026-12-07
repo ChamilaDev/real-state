@@ -16,6 +16,7 @@ export function OfficeCards() {
               <Photo
                 tone={office.tone}
                 caption={aboutPage.officePhotos[office.city as keyof typeof aboutPage.officePhotos]}
+                src={aboutPage.officeSrcs[office.city as keyof typeof aboutPage.officeSrcs]}
                 alt=""
                 zoom
                 className="h-[260px] md:h-[360px]"
