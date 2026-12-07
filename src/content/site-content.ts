@@ -259,6 +259,17 @@ export const about = {
   leaders: [["Anna Laurel", "Co-founder & Managing Director", "clay"], ["David Vale", "Co-founder & Head of Auctions", "stone"], ["Marcus Webb", "Director, Melbourne", "sand"], ["Sophie Laurent", "Projects Director", "olive"]],
 };
 
+export const aboutPage = {
+  eyebrow: "About Laurel & Vale",
+  title: "An independent agency,", tail: "still run by its founders.",
+  foundersPhoto: "Photo · Founders Anna Laurel and David Vale outside the first Mosman office",
+  timelineEyebrow: "Since 1999",
+  valuesEyebrow: "How we work", valuesTitle: "Four things we won’t compromise on.",
+  leadersEyebrow: "Leadership", leadersTitle: "The people in charge", allAgents: "Meet all 42 agents",
+  officesEyebrow: "Our offices",
+  officePhotos: { Sydney: "Photo · Neutral Bay office", Melbourne: "Photo · South Yarra office" },
+};
+
 // ───────── Journal ─────────
 export const featuredPost = { category: "Market report", title: "Spring 2026: what sold, what didn’t, and why the North Shore held up", excerpt: "Clearance rates, price movements and buyer behaviour from 318 of our own campaigns this spring, suburb by suburb.", mins: 12, date: "4 Dec 2026", author: "Olivia Chen", authorRole: "Principal, Lower North Shore", tone: "olive" as Tone };
 export const journalCategories = ["All", "Market", "Buying", "Selling", "Renting", "Suburbs"] as const;
@@ -271,7 +282,36 @@ export const posts = [
   { cat: "Selling", title: "The $8,000 pre-sale fix list that added $140,000 in Paddington", mins: 5, date: "30 Oct 2026", tone: "sage" as Tone },
 ];
 
+export const journalPage = {
+  eyebrow: "Journal",
+  title: "Market", accent: "notes.",
+  lead: "What we’re seeing at auctions and inspections across Sydney and Melbourne, written by the agents running them.",
+  featuredPhoto: "Photo · Saturday auction, Mosman",
+  readReport: "Read the report",
+  latestTitle: "Latest articles",
+  reports: { title: "Suburb reports, free", text: "Median prices, days on market and recent sales for 40 suburbs, updated monthly from our own data.", cta: "Download a report", href: "/contact?type=Something%20else" },
+  letter: { title: "The Thursday letter", text: "New listings and one useful article, every Thursday morning. Join 18,000 readers.", success: "You’re in. The first letter arrives this Thursday." },
+};
+
 // ───────── Contact ─────────
+export const contactPage = {
+  eyebrow: "Contact",
+  title: "Let’s", accent: "talk.",
+  lead: "Whether you’re selling, buying or renting, you’ll hear back from a real agent, not a call centre.",
+  rows: [
+    { icon: "phone", title: "1300 528 735", meta: "Mon–Fri 8:30am–6pm · Sat 9am–4pm", href: "tel:1300528735" },
+    { icon: "mail", title: "hello@laurelvale.com.au", meta: "Replies within two working hours", href: "mailto:hello@laurelvale.com.au" },
+    { icon: "chat", title: "Message an agent directly", meta: "Find your local agent", href: "/agents" },
+  ],
+  typesLabel: "I’m interested in",
+  privacy: "We’ll only use your details to reply.",
+  sentTitle: "Thanks, we’ve got it.",
+  sentBody: "The right agent for your suburb will be in touch within two working hours.",
+  sentBodyAgent: "{first} will be in touch within two working hours.",
+  visitEyebrow: "Visit us",
+  faqEyebrow: "Questions", faqTitle: "Before you get in touch",
+};
+
 export const enquiryTypes = {
   Selling: "We’ll match you with the agent who sells most in your suburb.",
   Buying: "Tell us what you’re after. 40% of our homes sell before they’re advertised.",

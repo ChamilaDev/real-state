@@ -16,3 +16,7 @@ export const liftClasses =
   "relative transition-[translate] duration-450 ease-out-expo hover:-translate-y-1.5 " +
   "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:shadow-lift " +
   "before:opacity-0 before:transition-opacity before:duration-450 hover:before:opacity-100";
+
+/** Google Maps search link for an office address (a plain link, no map API). */
+export const directionsHref = (lines: string[]) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Laurel & Vale, ${lines.join(", ")}`)}`;
