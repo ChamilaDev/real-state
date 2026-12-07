@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
+import { FeaturedProjectCard } from "@/components/projects/FeaturedProjectCard";
+import { ProjectChecks } from "@/components/projects/ProjectChecks";
+import { ProjectsBrowser } from "@/components/projects/ProjectsBrowser";
+import { ProjectsHero } from "@/components/projects/ProjectsHero";
 
 export const metadata: Metadata = {
   title: "New projects",
   description: "Boutique developments we’ve checked before we list them, selling off the plan in Sydney and Melbourne.",
+  alternates: { canonical: "/projects" },
 };
 
-export default function Page() {
+export default function ProjectsPage() {
   return (
-    <main className="wrap py-[120px]">
-      <p className="eyebrow">New projects</p>
-      <h1 className="text-d1 mt-6">Buy before it’s built.</h1>
-      <p className="text-lead mt-6 max-w-[620px]">Boutique developments we’ve checked before we list them, selling off the plan in Sydney and Melbourne.</p>
+    <main>
+      <ProjectsHero />
+      <FeaturedProjectCard />
+      <ProjectsBrowser />
+      <ProjectChecks />
     </main>
   );
 }

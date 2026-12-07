@@ -98,6 +98,8 @@ export const propertyDetail = {
   auction: "Auction · Sat 20 Dec, 11:00am on site",
   listed: "Listed 2 days ago",
   internal: "386 m² internal",
+  region: "Lower North Shore",
+  landmark: "Balmoral Beach · 9 min walk",
   headline: "A garden house above Balmoral, a short walk to the beach.",
   description: [
     "Set on a quiet crescent on the high side of the street, this 1930s house has been rebuilt behind its original brick facade by Studio Foley. Living spaces open to a north-facing garden and a 12-metre pool, with glimpses of Middle Harbour from the upper floor.",
@@ -113,7 +115,8 @@ export const propertyDetail = {
     ["pool", "12 m heated pool"], ["tree", "Landscaped north garden"], ["sun", "North-facing living"], ["globe", "Middle Harbour glimpses"],
     ["file", "Study with built-ins"], ["leaf", "9.6 kW solar + battery"], ["shield", "Ducted air, alarm, video intercom"], ["car", "Double garage with EV charger"],
   ],
-  floorPlan: { note: "Indicative only. Total 386 m² internal · 74 m² terraces · 812 m² land.", rooms: [["Living & dining", "9.8 × 6.2 m"], ["Kitchen", "5.4 × 4.1 m"], ["Pantry"], ["Laundry"], ["Study"], ["Family room"], ["Double garage"]] },
+  floorPlan: { note: "Indicative only. Total 386 m² internal · 74 m² terraces · 812 m² land.", rooms: [["Living & dining", "9.8 × 6.2 m"], ["Kitchen", "5.4 × 4.1 m"], ["Pantry"], ["Laundry"], ["Study"], ["Family room"], ["Double garage"]],
+    upper: [["Main suite", "5.8 × 4.6 m"], ["Dressing"], ["Ensuite"], ["Bedroom 2", "4.2 × 3.8 m"], ["Bedroom 3"], ["Bathroom"], ["Balcony"]] },
   inspections: [["Sat 13 Dec", "10:00 – 10:30am"], ["Wed 17 Dec", "5:30 – 6:00pm"], ["Sat 20 Dec", "10:00 – 10:30am"]],
   nearby: [
     { icon: "school", name: "Mosman Public School", meta: "In catchment · 650 m" },
@@ -125,6 +128,22 @@ export const propertyDetail = {
   enquiryTopics: ["Price guide", "Inspection", "Contract of sale", "Similar homes"],
   suburbStats: [["$4.62M", "median house"], ["+6.8%", "annual growth"], ["24 days", "on market"], ["71%", "auction clearance"]],
   similar: ["9-lantana-avenue-wahroonga", "21-gipps-street-paddington", "7-22-ocean-street-bondi"],
+};
+
+/** Fixed copy on every property page ({first} = the agent's first name). */
+export const propertyPage = {
+  inspectionsIntro: "Pick a time and we’ll add it to your calendar with a reminder the morning before.",
+  privateViewing: "Request a private viewing",
+  preApproval: "Pre-approval in 48 hours",
+  financeCta: "Talk to our finance partner",
+  repaymentNote: "An estimate only, not a quote or credit advice. Your repayments depend on your lender, rate and circumstances.",
+  enquiryTitle: "Ask about this home",
+  enquiryTopicsLabel: "I’d like to know about",
+  replyNote: "{first} usually replies within 2 hours on weekdays.",
+  sentTitle: "Thanks, your enquiry is with {first}.",
+  sentBody: "{first} will call or email within 2 hours on weekdays.",
+  similarEyebrow: "You might also like",
+  similarTitle: "Similar homes nearby",
 };
 
 export const suburbs = [
@@ -169,6 +188,18 @@ export const projects: { name: string; place: string; city: City; status: Projec
   { name: "Harbourside Row", place: "Balmain NSW", city: "Sydney", status: "Selling now", kind: "9 terraces", from: "From $3,250,000", done: "Completes 2028", sold: 33, tone: "stone", architect: "Marlowe Gray" },
 ];
 export const projectStats = [["7", "projects selling"], ["612", "residences sold off the plan"], ["0", "projects we’ve sold that failed to complete"]];
+export const projectsPage = {
+  eyebrow: "New projects",
+  title: "Buy before it’s", accent: "built.",
+  lead: "We represent seven boutique developments across Sydney and Melbourne. Every one has been visited by our projects team before we agree to sell it.",
+  featuredPhoto: "Render · The Arbor courtyard",
+  visit: "Book a display suite visit",
+  listEyebrow: "All developments", listTitle: "Selling and coming soon",
+  filters: ["All", "Sydney", "Melbourne", "Selling now", "Coming soon"] as const,
+  empty: "No developments match that filter right now.",
+  checksEyebrow: "Off the plan, with us", checksTitle: "Four checks before we list a project.",
+  checksLead: "Buying something that doesn’t exist yet takes trust. This is how we earn it.",
+};
 export const projectChecks = [
   ["Builder track record", "We only list builders with at least five completed projects and audited accounts."],
   ["Finance in place", "Construction funding confirmed in writing before a single reservation is taken."],
@@ -189,6 +220,21 @@ export const agents: { slug: string; name: string; initials: string; role: strin
   { slug: "hannah-brooks", name: "Hannah Brooks", initials: "HB", role: "Property Manager", office: "Melbourne", team: "Leasing", area: "Hawthorn, Kew, Carlton", count: 310, days: 11, phone: "0427 000 638", tone: "clay" },
 ];
 export const agentTotal = 42;
+export const agentsPage = {
+  eyebrow: "Our agents",
+  title: "People who know your", accent: "street.",
+  lead: "Forty-two agents and property managers across two offices. Every one lives in or next to the suburbs they sell.",
+  searchLabel: "Search by name or suburb",
+  filters: ["All", "Sydney", "Melbourne", "Sales", "Leasing", "Projects"] as const,
+  empty: "No agents match that search. Try a suburb nearby, or call the office on 1300 528 735.",
+  careers: {
+    eyebrow: "Careers",
+    title: "Join an agency that still answers the phone.",
+    lead: "We’re hiring a sales associate in Bondi and a property manager in Hawthorn. Salaried roles, shared commission, and no cold-calling quotas.",
+    cta: "See open roles", href: "/contact?type=Something%20else",
+    photo: "Photo · The Neutral Bay office", tone: "olive" as Tone,
+  },
+};
 /** Card stat line: Sales → "412 sold · 17 days on market"; Leasing → "540 leased · 9 days to lease"; Projects → "612 sold · 7 projects". */
 
 // ───────── About ─────────

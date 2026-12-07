@@ -5,6 +5,7 @@ import { MotionProvider } from "@/components/layout/MotionProvider";
 import { Nav } from "@/components/layout/Nav";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { site } from "@/content/site-content";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -22,6 +23,7 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${site.name} · Homes in Sydney and Melbourne`,
     template: `%s · ${site.name}`,

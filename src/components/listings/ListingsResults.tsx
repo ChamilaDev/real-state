@@ -2,12 +2,13 @@
 
 import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Segmented } from "@/components/ui/Segmented";
 import { Sheet } from "@/components/ui/Sheet";
 import { TextLink } from "@/components/ui/TextLink";
 import { listingsPage, type Mode } from "@/content/site-content";
+import { rememberResults } from "@/lib/last-results";
 import { buildQuery, useListingFilters } from "@/lib/use-listing-filters";
 import { cn } from "@/lib/utils";
 import { ActiveFilters } from "./ActiveFilters";
@@ -54,6 +55,8 @@ function Pagination() {
 /** Filter panel (or mobile Sheet) + results column: count, view toggle, sort, active tags, grid or map. */
 export function ListingsResults({ mode }: { mode: Mode }) {
   const { filters, extras, update, clearAll, results, tags, savedElsewhere } = useListingFilters(mode);
+  const query = buildQuery(filters, extras);
+  useEffect(() => rememberResults(mode, query ? `?${query}` : ""), [mode, query]);
   const [sheetOpen, setSheetOpen] = useState(false);
   const closeSheet = useCallback(() => setSheetOpen(false), []);
   const count = results.length;
